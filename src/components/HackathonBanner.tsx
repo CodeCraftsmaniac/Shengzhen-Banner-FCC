@@ -171,15 +171,15 @@ const HackathonBanner = () => {
       <div className="relative z-10 h-full flex flex-col text-white p-8">
         
         {/* HEADER */}
-        <div className="flex items-center justify-center gap-4 mb-5">
-          <div className="flex items-center gap-2">
-            <img src={fishcakeLogo} alt="Fishcake" className="w-10 h-10" style={{ filter: 'drop-shadow(0 0 10px rgba(255,180,50,0.6))' }} />
-            <span className="font-black text-2xl tracking-tight" style={{ color: '#FFB432', textShadow: '0 0 15px rgba(255,180,50,0.4)' }}>Fishcake</span>
+        <div className="flex items-center justify-center gap-5 mb-6 py-2">
+          <div className="flex items-center gap-3">
+            <img src={fishcakeLogo} alt="Fishcake" className="w-12 h-12" style={{ filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.7))' }} />
+            <span className="font-black text-3xl tracking-tight" style={{ color: '#FFB432', textShadow: '0 0 20px rgba(255,180,50,0.5)' }}>Fishcake</span>
           </div>
-          <span style={{ color: 'rgba(255,255,255,0.4)' }} className="text-3xl font-extralight">×</span>
-          <div className="flex items-center gap-2">
-            <img src={aiweb3Logo} alt="AIWEB3" className="h-6" style={{ filter: 'drop-shadow(0 0 8px rgba(163,230,53,0.6))' }} />
-            <span className="font-black text-2xl tracking-tight" style={{ color: '#a3e635', textShadow: '0 0 15px rgba(163,230,53,0.4)' }}>AIWEB3</span>
+          <span style={{ color: 'rgba(255,255,255,0.5)' }} className="text-4xl font-thin">×</span>
+          <div className="flex items-center gap-3">
+            <img src={aiweb3Logo} alt="AIWEB3" className="h-9" style={{ filter: 'drop-shadow(0 0 10px rgba(163,230,53,0.7))' }} />
+            <span className="font-black text-3xl tracking-tight" style={{ color: '#a3e635', textShadow: '0 0 20px rgba(163,230,53,0.5)' }}>AIWEB3</span>
           </div>
         </div>
         
@@ -237,63 +237,99 @@ const HackathonBanner = () => {
         
         {/* TRACK 1 - Multi-Chain */}
         <div 
-          className="mb-3 p-4 rounded-xl backdrop-blur-sm"
+          className="mb-4 p-5 rounded-2xl backdrop-blur-sm"
           style={{ 
-            background: 'rgba(10,21,16,0.9)',
-            border: '1px solid rgba(163,230,53,0.2)',
+            background: 'rgba(10,21,16,0.85)',
+            border: '1px solid rgba(163,230,53,0.25)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
           }}
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2">
-              <div 
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-lg"
-                style={{ background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)' }}
-              >🔗</div>
-              <div>
-                <h4 className="text-white font-bold text-base">Multi-Chain EventFi</h4>
-                <p className="text-xs font-medium" style={{ color: '#a3e635' }}>Innovation Track</p>
-              </div>
-            </div>
-            <div className="text-right">
-              <span className="font-black text-xl" style={{ color: '#a3e635' }}>1500</span>
-              <span className="text-xs text-white/60 ml-1">USDT</span>
+          <div className="flex items-center gap-3 mb-3">
+            <div 
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+              style={{ 
+                background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
+                boxShadow: '0 0 20px rgba(163,230,53,0.4)'
+              }}
+            >🔗</div>
+            <div>
+              <h4 className="text-white font-black text-xl leading-tight">Multi-Chain EventFi</h4>
+              <p className="text-lg font-bold" style={{ color: '#a3e635' }}>Innovation Track</p>
             </div>
           </div>
-          <p className="text-xs text-white/70 mb-2">Build multi-chain infrastructure with one-click wallet onboarding & cross-chain EventFi</p>
-          <div className="flex items-center gap-2 text-[10px] text-white/50">
-            <svg width="10" height="10" viewBox="0 0 320 512" fill="#627eea"><path d="M311.9 260.8L160 353.6 8 260.8 160 0l151.9 260.8zM160 383.4L8 290.6 160 512l152-221.4-152 92.8z"/></svg>
-            <svg width="10" height="10" viewBox="0 0 126 126" fill="#f3ba2f"><path d="M63 0L77.4 14.4L38.4 53.4L24 39L63 0ZM87.6 24.6L102 39L63 78L24 39L38.4 53.4L63 28.8L87.6 53.4L102 39L87.6 24.6ZM14.4 48.6L0 63L14.4 77.4L28.8 63L14.4 48.6ZM111.6 48.6L97.2 63L111.6 77.4L126 63L111.6 48.6ZM63 48L77.4 62.4L63 76.8L48.6 62.4L63 48ZM38.4 72.6L24 87L63 126L102 87L87.6 72.6L63 97.2L38.4 72.6Z"/></svg>
-            <span className="px-1 rounded text-[8px] font-bold" style={{ background: '#ff0420', color: 'white' }}>OP</span>
-            <svg width="12" height="12" viewBox="0 0 40 40" fill="none"><path d="M20 4L35 13V27L20 36L5 27V13L20 4Z" fill="#213147"/><path d="M20.5 14.5L27 24L23.5 26L18 18L20.5 14.5Z" fill="#12AAFF"/><path d="M22 26L18 18L14 26H10L18 12L26 26H22Z" fill="white"/></svg>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="#a3e635"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <ul className="space-y-1.5 mb-4 text-sm text-white/85">
+            {['Build multi-chain EventFi infrastructure', 'One-click wallet onboarding (EVM compatible)', 'USDT / USDC based on-chain events', 'Cross-chain ready architecture for FCC'].map((t, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-3 mb-3 text-xs text-white/70 flex-wrap">
+            <span className="flex items-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 320 512" fill="#627eea"><path d="M311.9 260.8L160 353.6 8 260.8 160 0l151.9 260.8zM160 383.4L8 290.6 160 512l152-221.4-152 92.8z"/></svg>
+              Ethereum
+            </span>
+            <span className="flex items-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 126 126" fill="#f3ba2f"><path d="M63 0L77.4 14.4L38.4 53.4L24 39L63 0ZM87.6 24.6L102 39L63 78L24 39L38.4 53.4L63 28.8L87.6 53.4L102 39L87.6 24.6ZM14.4 48.6L0 63L14.4 77.4L28.8 63L14.4 48.6ZM111.6 48.6L97.2 63L111.6 77.4L126 63L111.6 48.6ZM63 48L77.4 62.4L63 76.8L48.6 62.4L63 48ZM38.4 72.6L24 87L63 126L102 87L87.6 72.6L63 97.2L38.4 72.6Z"/></svg>
+              BSC
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="px-1 py-0.5 rounded text-[9px] font-bold" style={{ background: '#ff0420', color: 'white' }}>OP</span>
+              Base
+            </span>
+            <span className="flex items-center gap-1">
+              <svg width="14" height="14" viewBox="0 0 40 40" fill="none"><path d="M20 4L35 13V27L20 36L5 27V13L20 4Z" fill="#213147"/><path d="M20.5 14.5L27 24L23.5 26L18 18L20.5 14.5Z" fill="#12AAFF"/><path d="M22 26L18 18L14 26H10L18 12L26 26H22Z" fill="white"/></svg>
+              Arbitrum
+            </span>
+            <span className="flex items-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#a3e635"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Dapplink
+            </span>
+          </div>
+          <div className="flex items-center gap-2 text-base">
+            <span className="text-2xl">🏆</span>
+            <span style={{ color: '#FFB432' }} className="font-semibold">Prize Pool:</span>
+            <span style={{ color: '#a3e635' }} className="font-black text-2xl">1500 USDT</span>
           </div>
         </div>
         
+        {/* Subtle Divider */}
+        <div className="h-px mx-12 my-2" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)' }} />
+        
         {/* TRACK 2 - Design */}
         <div 
-          className="mb-3 p-4 rounded-xl backdrop-blur-sm"
+          className="mb-4 p-5 rounded-2xl backdrop-blur-sm"
           style={{ 
-            background: 'rgba(26,13,24,0.9)',
-            border: '1px solid rgba(236,72,153,0.2)',
+            background: 'rgba(26,13,24,0.85)',
+            border: '1px solid rgba(236,72,153,0.25)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
           }}
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2">
-              <div 
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-lg"
-                style={{ background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)' }}
-              >🎨</div>
-              <div>
-                <h4 className="text-white font-bold text-base">Web UI / UX</h4>
-                <p className="text-xs font-medium" style={{ color: '#ec4899' }}>Design Track</p>
-              </div>
-            </div>
-            <div className="text-right">
-              <span className="font-black text-xl" style={{ color: '#ec4899' }}>200</span>
-              <span className="text-xs text-white/60 ml-1">USDT</span>
+          <div className="flex items-center gap-3 mb-3">
+            <div 
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+              style={{ 
+                background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
+                boxShadow: '0 0 20px rgba(236,72,153,0.4)'
+              }}
+            >🎨</div>
+            <div>
+              <h4 className="text-white font-black text-xl leading-tight">Web UI / UX</h4>
+              <p className="text-lg font-bold" style={{ color: '#ec4899' }}>Design Track</p>
             </div>
           </div>
-          <p className="text-xs text-white/70">Design Web3 EventFi interfaces · fishcake.org/io · Mobile & desktop responsive</p>
+          <ul className="space-y-1.5 mb-4 text-sm text-white/85">
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Design the face of Web3 EventFi</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Improve fishcake.org & fishcake.io</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Mobile + desktop responsive UX</li>
+            <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Token / NFT / Event interaction flows</li>
+          </ul>
+          <div className="flex items-center gap-2 text-base">
+            <span className="text-2xl">🎁</span>
+            <span style={{ color: '#ec4899' }} className="font-semibold">Prize Pool:</span>
+            <span style={{ color: '#ec4899' }} className="font-black text-2xl">200 USDT</span>
+          </div>
         </div>
         
         {/* HACK THE FUTURE */}
