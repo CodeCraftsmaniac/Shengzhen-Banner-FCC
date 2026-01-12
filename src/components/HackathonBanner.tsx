@@ -185,7 +185,7 @@ const HackathonBanner = () => {
         
         {/* TITLE SECTION - 75% width centered (15% space each side) */}
         <div className="text-center mb-5" style={{ width: '75%', margin: '0 auto' }}>
-          <h1 className="text-3xl font-black mb-3 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
+          <h1 className="text-3xl font-black mb-3 tracking-tight whitespace-nowrap" style={{ fontFamily: "'Exo 2', sans-serif" }}>
             <span 
               style={{ 
                 color: '#FFB432', 
@@ -210,7 +210,7 @@ const HackathonBanner = () => {
             <span className="text-white ml-2" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}> EventFi Builders</span>
           </h1>
           <p className="text-white/45 text-xs mb-1 tracking-wide">Building the next generation of</p>
-          <p className="text-lg font-bold">
+          <p className="text-lg font-bold whitespace-nowrap">
             <span style={{ 
               color: '#a3e635',
               textShadow: '0 0 15px rgba(163,230,53,0.4)'
@@ -222,7 +222,7 @@ const HackathonBanner = () => {
         {/* HERO TEXT - 80% width centered (10% space each side) */}
         <div className="text-center mb-5" style={{ width: '80%', margin: '0 auto' }}>
           <h2 
-            className="text-6xl font-black leading-none" 
+            className="text-6xl font-black leading-none whitespace-nowrap" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
             }}
@@ -236,18 +236,16 @@ const HackathonBanner = () => {
                 filter: 'drop-shadow(0 0 15px rgba(255,180,50,0.5))'
               }}
             >UI</span>
-            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to</span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to </span>
+            <span 
+              style={{ 
+                background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 20px rgba(163,230,53,0.5))'
+              }}
+            >Multi-Chain</span>
           </h2>
-          <h2 
-            className="text-6xl font-black leading-tight mt-1" 
-            style={{ 
-              fontFamily: "'Exo 2', 'Orbitron', sans-serif",
-              background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              filter: 'drop-shadow(0 0 20px rgba(163,230,53,0.5))'
-            }}
-          >Multi-Chain</h2>
           <h3 
             className="text-lg mt-3 font-semibold tracking-widest uppercase" 
             style={{ 
