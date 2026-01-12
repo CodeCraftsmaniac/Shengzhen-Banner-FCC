@@ -185,12 +185,12 @@ const HackathonBanner = () => {
         
         {/* TITLE SECTION - 90% width centered (5% space each side) */}
         <div className="text-center mb-5" style={{ width: '90%', margin: '0 auto' }}>
-          <h1 className="text-2xl font-black mb-3 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
+        <h1 className="text-3xl font-black mb-3 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
             <span 
               style={{ 
                 color: '#FFB432', 
                 textShadow: '0 0 30px rgba(255,180,50,0.7), 0 0 60px rgba(255,180,50,0.3)',
-                fontSize: '1.1em'
+                fontSize: '1.15em'
               }}
             >AI</span>
             <span 
@@ -204,10 +204,10 @@ const HackathonBanner = () => {
               style={{ 
                 color: '#a3e635',
                 textShadow: '0 0 30px rgba(163,230,53,0.7), 0 0 60px rgba(163,230,53,0.3)',
-                fontSize: '1.1em'
+                fontSize: '1.15em'
               }}
             >Web3</span>
-            <span className="text-white ml-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)', fontSize: '1.15em' }}> EventFi Builders</span>
+            <span className="text-white ml-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)', fontSize: '1.3em' }}> EventFi Builders</span>
           </h1>
           <p className="text-white/45 text-xs mb-1 tracking-wide">Building the next generation of</p>
           <p className="text-base font-bold">
