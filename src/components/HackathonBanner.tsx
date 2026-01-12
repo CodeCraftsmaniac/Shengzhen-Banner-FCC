@@ -167,50 +167,85 @@ const HackathonBanner = () => {
       />
       
       {/* CONTENT */}
-      <div className="relative z-10 h-full flex flex-col text-white p-8">
+      <div className="relative z-10 h-full flex flex-col text-white p-6">
         
-        {/* HEADER */}
-        <div className="flex items-center justify-center gap-3 mb-5">
-          <img src={fishcakeLogo} alt="Fishcake" className="w-14 h-14" style={{ filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.5))' }} />
-          <span className="font-black text-2xl" style={{ color: '#FFB432', textShadow: '0 0 20px rgba(255,180,50,0.4)' }}>Fishcake</span>
-          <span style={{ color: '#ec4899', textShadow: '0 0 15px rgba(236,72,153,0.4)' }} className="text-2xl font-light">×</span>
-          <div 
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-black"
+        {/* FISHCAKE HERO SECTION - Front and Center */}
+        <div className="text-center mb-4">
+          {/* Large Fishcake Logo */}
+          <div className="flex justify-center mb-3">
+            <img 
+              src={fishcakeLogo} 
+              alt="Fishcake" 
+              className="w-24 h-24" 
+              style={{ filter: 'drop-shadow(0 0 25px rgba(255,180,50,0.6))' }} 
+            />
+          </div>
+          
+          {/* Fishcake Title */}
+          <h1 
+            className="text-4xl font-black mb-1"
             style={{ 
-              background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
-              color: '#0a1510',
-              boxShadow: '0 0 20px rgba(163,230,53,0.4)'
+              color: '#FFB432', 
+              textShadow: '0 0 30px rgba(255,180,50,0.5)',
+              letterSpacing: '2px'
             }}
-          >Ai</div>
-          <span className="font-black text-2xl" style={{ color: '#a3e635', textShadow: '0 0 20px rgba(163,230,53,0.4)' }}>AIWEB3</span>
+          >
+            FISHCAKE
+          </h1>
+          
+          {/* Tagline */}
+          <p className="text-white/80 text-sm mb-2 italic">
+            Your go-to Web3 App — from wallet to rewards
+          </p>
+          
+          {/* Short Description */}
+          <p className="text-xs text-white/50 max-w-xs mx-auto leading-relaxed mb-3">
+            An incentive-based marketing platform tokenizing real-life engagement, bringing Web3 to everyday people.
+          </p>
+          
+          {/* Collaboration Badge */}
+          <div 
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full"
+            style={{ 
+              background: 'rgba(0,0,0,0.4)', 
+              border: '1px solid rgba(255,255,255,0.1)' 
+            }}
+          >
+            <span className="font-bold text-sm" style={{ color: '#FFB432' }}>Fishcake</span>
+            <span style={{ color: '#ec4899' }} className="text-sm">×</span>
+            <div 
+              className="w-6 h-6 rounded flex items-center justify-center text-[10px] font-black"
+              style={{ 
+                background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
+                color: '#0a1510'
+              }}
+            >Ai</div>
+            <span className="font-bold text-sm" style={{ color: '#a3e635' }}>AIWEB3</span>
+          </div>
         </div>
         
-        {/* TITLE SECTION */}
-        <div className="text-center mb-4">
-          <h1 className="text-2xl font-black mb-2">
+        {/* HACKATHON TITLE */}
+        <div className="text-center mb-3">
+          <h2 className="text-xl font-black mb-1">
             <span style={{ color: '#FFB432' }}>AI</span>
-            <span style={{ color: '#ec4899' }} className="mx-2">×</span>
+            <span style={{ color: '#ec4899' }} className="mx-1">×</span>
             <span style={{ color: '#a3e635' }}>Web3</span>
             <span className="text-white"> EventFi Builders</span>
-          </h1>
-          <p className="text-white/60 text-sm">Building the next generation of</p>
-          <p className="text-base font-semibold">
-            <span style={{ color: '#a3e635' }}>Multi-Chain EventFi Infrastructure</span>
-            <span className="text-white/60"> & Web3 UX</span>
-          </p>
+          </h2>
+          <p className="text-white/50 text-xs">Shenzhen Hackathon 2025</p>
         </div>
         
         {/* HERO TEXT */}
-        <div className="text-center mb-4">
-          <h2 className="text-4xl font-black leading-tight mb-1" style={{ fontFamily: "'Orbitron', sans-serif" }}>
-            From <span style={{ color: '#FFB432', textShadow: '0 0 25px rgba(255,180,50,0.5)' }}>UI</span> to <span style={{ color: '#a3e635', textShadow: '0 0 25px rgba(163,230,53,0.5)' }}>Multi-Chain</span>
-          </h2>
-          <h3 className="text-xl" style={{ fontFamily: "'Orbitron', sans-serif", color: 'rgba(255,255,255,0.5)' }}>Build EventFi End-to-End</h3>
-          <div className="text-right pr-4 -mt-4" style={{ color: '#ec4899', opacity: 0.6 }}>AI~</div>
+        <div className="text-center mb-2">
+          <h3 className="text-3xl font-black leading-tight mb-1" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+            From <span style={{ color: '#FFB432', textShadow: '0 0 20px rgba(255,180,50,0.4)' }}>UI</span> to <span style={{ color: '#a3e635', textShadow: '0 0 20px rgba(163,230,53,0.4)' }}>Multi-Chain</span>
+          </h3>
+          <p className="text-base" style={{ fontFamily: "'Orbitron', sans-serif", color: 'rgba(255,255,255,0.45)' }}>Build EventFi End-to-End</p>
+          <div className="text-right pr-4 -mt-3" style={{ color: '#ec4899', opacity: 0.5, fontSize: '12px' }}>AI~</div>
         </div>
         
         {/* SPACER FOR CITYSCAPE */}
-        <div style={{ height: '180px' }} />
+        <div style={{ height: '140px' }} />
         
         {/* TRACK 1 - Multi-Chain */}
         <div 
