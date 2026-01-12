@@ -1,14 +1,52 @@
+import { useRef } from "react";
+import html2canvas from "html2canvas";
 import heroBg from "@/assets/shenzhen-hero.png";
 import fishcakeLogo from "@/assets/fishcake-logo.png";
 import aiweb3Logo from "@/assets/aiweb3-logo.png";
 
 const HackathonBanner = () => {
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  const handleDownload = async () => {
+    if (!bannerRef.current) return;
+    
+    const canvas = await html2canvas(bannerRef.current, {
+      scale: 3, // High resolution (3x for print quality)
+      useCORS: true,
+      backgroundColor: '#0a0f0a',
+    });
+    
+    const link = document.createElement('a');
+    link.download = 'hackathon-banner.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
   // 80cm x 200cm = 1:2.5 aspect ratio (vertical/portrait)
   // Using 480px x 1200px for web preview
   return (
-    <div
-      className="relative overflow-hidden"
-      style={{
+    <div className="flex flex-col items-center gap-4">
+      {/* Download Button */}
+      <button
+        onClick={handleDownload}
+        className="px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2 transition-all hover:scale-105"
+        style={{
+          background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
+          color: '#0a1510',
+          boxShadow: '0 4px 20px rgba(163,230,53,0.4)'
+        }}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Download Banner (PNG)
+      </button>
+      
+      <div
+        ref={bannerRef}
+        className="relative overflow-hidden"
+        style={{
         width: '480px',
         height: '1200px',
         fontFamily: "'Inter', -apple-system, sans-serif",
@@ -483,8 +521,8 @@ const HackathonBanner = () => {
           <p className="text-sm text-white/60">Build real products · Ship on-chain · Scale across chains</p>
         </div>
         
-        
       </div>
+    </div>
     </div>
   );
 };
