@@ -217,7 +217,13 @@ const HackathonBanner = () => {
         >
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xl">🎁</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="8" width="18" height="13" rx="2" fill="#0a1510"/>
+                <path d="M12 8V6C12 4.343 13.343 3 15 3C16.657 3 18 4.343 18 6V8" stroke="#0a1510" strokeWidth="2" fill="none"/>
+                <path d="M12 8V6C12 4.343 10.657 3 9 3C7.343 3 6 4.343 6 6V8" stroke="#0a1510" strokeWidth="2" fill="none"/>
+                <rect x="10" y="8" width="4" height="13" fill="#ec4899"/>
+                <rect x="3" y="11" width="18" height="3" fill="#ec4899"/>
+              </svg>
               <span className="font-black text-base" style={{ color: '#0a1510' }}>On-Site Check-In Bonus</span>
             </div>
             <p style={{ color: '#1a2e0a' }} className="text-xs font-medium">Scan to Register →</p>
@@ -246,12 +252,17 @@ const HackathonBanner = () => {
         >
           <div className="flex items-center gap-3 mb-3">
             <div 
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+              className="w-12 h-12 rounded-xl flex items-center justify-center"
               style={{ 
                 background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
                 boxShadow: '0 0 20px rgba(163,230,53,0.4)'
               }}
-            >🔗</div>
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a1510" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.71 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
             <div>
               <h4 className="text-white font-black text-xl leading-tight">Multi-Chain EventFi</h4>
               <p className="text-lg font-bold" style={{ color: '#a3e635' }}>Innovation Track</p>
@@ -324,7 +335,10 @@ const HackathonBanner = () => {
             </div>
           </div>
           <div className="flex items-center gap-2 text-base">
-            <span className="text-2xl">🏆</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15 8.5L22 9.5L17 14.5L18.5 22L12 18.5L5.5 22L7 14.5L2 9.5L9 8.5L12 2Z" fill="#FFB432"/>
+              <path d="M12 5L13.8 9.2L18 9.8L15 12.8L15.8 17L12 15L8.2 17L9 12.8L6 9.8L10.2 9.2L12 5Z" fill="#0a1510" fillOpacity="0.2"/>
+            </svg>
             <span style={{ color: '#FFB432' }} className="font-semibold">Prize Pool:</span>
             <span style={{ color: '#a3e635' }} className="font-black text-2xl">1500 USDT</span>
           </div>
@@ -344,12 +358,23 @@ const HackathonBanner = () => {
         >
           <div className="flex items-center gap-3 mb-3">
             <div 
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+              className="w-12 h-12 rounded-xl flex items-center justify-center"
               style={{ 
                 background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
                 boxShadow: '0 0 20px rgba(236,72,153,0.4)'
               }}
-            >🎨</div>
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="7" cy="17" r="3" fill="#0a1510"/>
+                <circle cx="17" cy="17" r="3" fill="#0a1510"/>
+                <circle cx="12" cy="7" r="3" fill="#0a1510"/>
+                <path d="M7 14V10L12 7" stroke="#0a1510" strokeWidth="2"/>
+                <path d="M17 14V10L12 7" stroke="#0a1510" strokeWidth="2"/>
+                <circle cx="7" cy="17" r="1.5" fill="white"/>
+                <circle cx="17" cy="17" r="1.5" fill="white"/>
+                <circle cx="12" cy="7" r="1.5" fill="white"/>
+              </svg>
+            </div>
             <div>
               <h4 className="text-white font-black text-xl leading-tight">Web UI / UX</h4>
               <p className="text-lg font-bold" style={{ color: '#ec4899' }}>Design Track</p>
@@ -362,7 +387,13 @@ const HackathonBanner = () => {
             <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Token / NFT / Event interaction flows</li>
           </ul>
           <div className="flex items-center gap-2 text-base">
-            <span className="text-2xl">🎁</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="8" width="18" height="13" rx="2" fill="#ec4899"/>
+              <path d="M12 8V6C12 4.343 13.343 3 15 3C16.657 3 18 4.343 18 6V8" stroke="#ec4899" strokeWidth="2" fill="none"/>
+              <path d="M12 8V6C12 4.343 10.657 3 9 3C7.343 3 6 4.343 6 6V8" stroke="#ec4899" strokeWidth="2" fill="none"/>
+              <rect x="10" y="8" width="4" height="13" fill="#db2777"/>
+              <rect x="3" y="11" width="18" height="3" fill="#db2777"/>
+            </svg>
             <span style={{ color: '#ec4899' }} className="font-semibold">Prize Pool:</span>
             <span style={{ color: '#ec4899' }} className="font-black text-2xl">200 USDT</span>
           </div>
@@ -371,7 +402,16 @@ const HackathonBanner = () => {
         {/* HACK THE FUTURE */}
         <div className="text-center my-3">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">🚀</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L12 4M12 4L8 8L4 8L6 12L4 20L12 16L20 20L18 12L20 8L16 8L12 4Z" fill="url(#rocketGrad)" stroke="url(#rocketGrad)" strokeWidth="1"/>
+              <defs>
+                <linearGradient id="rocketGrad" x1="4" y1="2" x2="20" y2="20">
+                  <stop stopColor="#FFB432"/>
+                  <stop offset="0.5" stopColor="#ec4899"/>
+                  <stop offset="1" stopColor="#a3e635"/>
+                </linearGradient>
+              </defs>
+            </svg>
             <h4 
               className="text-2xl font-black" 
               style={{ 
