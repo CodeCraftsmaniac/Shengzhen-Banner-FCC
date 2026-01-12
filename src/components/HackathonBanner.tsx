@@ -96,17 +96,13 @@ const HackathonBanner = () => {
         }}
       />
       
-      {/* FLOATING STARS - scattered throughout */}
+      {/* FLOATING STARS - reduced by 30% for premium feel */}
       {[
         { top: '2%', left: '8%', size: 10, opacity: 0.8, color: '#FFB432' },
-        { top: '5%', right: '15%', size: 7, opacity: 0.6, color: '#ec4899' },
         { top: '8%', left: '75%', size: 8, opacity: 0.7, color: '#FFB432' },
-        { top: '15%', left: '5%', size: 6, opacity: 0.5, color: '#a3e635' },
         { top: '32%', right: '6%', size: 9, opacity: 0.6, color: '#FFB432' },
-        { top: '38%', left: '4%', size: 7, opacity: 0.5, color: '#ec4899' },
         { top: '55%', right: '8%', size: 8, opacity: 0.6, color: '#a3e635' },
         { top: '68%', left: '7%', size: 9, opacity: 0.7, color: '#FFB432' },
-        { top: '75%', right: '12%', size: 6, opacity: 0.5, color: '#ec4899' },
         { top: '85%', left: '10%', size: 7, opacity: 0.6, color: '#a3e635' },
         { top: '92%', right: '8%', size: 8, opacity: 0.7, color: '#FFB432' },
       ].map((star, i) => (
@@ -217,8 +213,15 @@ const HackathonBanner = () => {
       {/* CONTENT */}
       <div className="relative z-10 h-full flex flex-col text-white p-8">
         
-        {/* HEADER */}
-        <div className="flex items-center justify-center gap-5 mb-6 py-2">
+        {/* HEADER - with dark glass plate for institutional authority */}
+        <div 
+          className="flex items-center justify-center gap-5 mb-6 py-3 px-4 rounded-xl mx-auto"
+          style={{
+            background: 'rgba(10,15,10,0.6)',
+            border: '1px solid rgba(255,180,50,0.15)',
+            boxShadow: '0 0 30px rgba(255,180,50,0.1), inset 0 1px 0 rgba(255,255,255,0.05)'
+          }}
+        >
           <div className="flex items-center gap-3">
             <img src={fishcakeLogo} alt="Fishcake" className="w-12 h-12" style={{ filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.7))' }} />
             <span className="font-black text-3xl tracking-tight" style={{ color: '#FFB432', textShadow: '0 0 20px rgba(255,180,50,0.5)' }}>Fishcake</span>
@@ -266,15 +269,24 @@ const HackathonBanner = () => {
           </p>
         </div>
         
-        {/* HERO TEXT - 90% width centered (5% space each side) */}
-        <div className="text-center mb-5" style={{ width: '90%', margin: '0 auto' }}>
+        {/* HERO TEXT - with glass panel effect floating above city */}
+        <div 
+          className="text-center mb-5 py-4 px-3 rounded-xl" 
+          style={{ 
+            width: '90%', 
+            margin: '0 auto',
+            background: 'rgba(10,15,10,0.4)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.3), 0 0 60px rgba(163,230,53,0.08)',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
           <h2 
             className="text-4xl font-black leading-none" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
             }}
           >
-            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>From </span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.5)' }}>From </span>
             <span 
               style={{ 
                 background: 'linear-gradient(135deg, #FFD700 0%, #FFB432 40%, #f59e0b 100%)',
@@ -283,7 +295,7 @@ const HackathonBanner = () => {
                 filter: 'drop-shadow(0 0 15px rgba(255,180,50,0.5))'
               }}
             >UI</span>
-            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to </span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.5)' }}> to </span>
             <span 
               style={{ 
                 background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
@@ -293,13 +305,14 @@ const HackathonBanner = () => {
               }}
             >Multi-Chain</span>
           </h2>
+          {/* BUILD EVENTFI - solid, no transparency, readable from 6-8 meters */}
           <h3 
-            className="text-base mt-3 font-semibold tracking-widest uppercase" 
+            className="text-base mt-3 font-bold tracking-widest uppercase" 
             style={{ 
               fontFamily: "'Exo 2', sans-serif", 
-              color: 'rgba(255,255,255,0.5)',
+              color: '#a3e635',
               letterSpacing: '0.15em',
-              textShadow: '0 2px 10px rgba(0,0,0,0.3)'
+              textShadow: '0 0 20px rgba(163,230,53,0.6), 0 2px 4px rgba(0,0,0,0.5)'
             }}
           >Build EventFi End-to-End</h3>
           <div 
@@ -331,14 +344,15 @@ const HackathonBanner = () => {
               </svg>
               <span className="font-black text-base" style={{ color: '#0a1510' }}>On-Site Check-In Bonus</span>
             </div>
-            <p style={{ color: '#1a2e0a' }} className="text-xs font-medium">Scan to Register →</p>
-            <p className="font-black text-2xl" style={{ color: '#0a1510' }}>Get 30 FCC</p>
+            <p style={{ color: '#1a2e0a' }} className="text-[11px] font-medium">Scan to Register →</p>
+            <p className="font-black text-3xl" style={{ color: '#0a1510' }}>Get 30 FCC</p>
             <p className="text-[10px] font-medium" style={{ color: 'rgba(10,21,16,0.7)' }}>Limited to first 200 attendees</p>
           </div>
-          <div className="w-20 h-20 bg-white rounded-xl p-1.5 flex-shrink-0" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.25)' }}>
+          {/* QR with max contrast */}
+          <div className="w-22 h-22 bg-white rounded-xl p-2 flex-shrink-0" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.3)', width: '88px', height: '88px' }}>
             <svg viewBox="0 0 21 21" className="w-full h-full">
               <rect fill="white" width="21" height="21"/>
-              <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 0h1v1h-1zM12 0h1v2h-1zM8 3h1v1H8zM10 3h2v1h-2zM8 5h3v1H8zM12 5h1v1h-1zM0 8h2v1H0zM3 8h2v1H3zM6 8h1v1H6zM8 8h2v1H8zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM0 10h1v1H0zM2 10h1v1H2zM4 10h2v1H4zM8 10h1v2H8zM10 10h1v1h-1zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h3v1h-3zM0 12h1v1H0zM3 12h3v1H3zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h1v1h-1zM8 14h1v1H8zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h2v1h-2zM8 16h2v1H8zM11 16h1v1h-1zM14 16h1v2h-1zM16 16h1v1h-1zM18 16h1v3h-1zM20 16h1v1h-1zM8 18h2v1H8zM11 18h2v1h-2zM16 18h1v1h-1zM20 18h1v1h-1zM8 20h1v1H8zM10 20h4v1h-4zM15 20h2v1h-2zM19 20h2v1h-2z" fill="#0a1510"/>
+              <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 0h1v1h-1zM12 0h1v2h-1zM8 3h1v1H8zM10 3h2v1h-2zM8 5h3v1H8zM12 5h1v1h-1zM0 8h2v1H0zM3 8h2v1H3zM6 8h1v1H6zM8 8h2v1H8zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM0 10h1v1H0zM2 10h1v1H2zM4 10h2v1H4zM8 10h1v2H8zM10 10h1v1h-1zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h3v1h-3zM0 12h1v1H0zM3 12h3v1H3zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h1v1h-1zM8 14h1v1H8zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h2v1h-2zM8 16h2v1H8zM11 16h1v1h-1zM14 16h1v2h-1zM16 16h1v1h-1zM18 16h1v3h-1zM20 16h1v1h-1zM8 18h2v1H8zM11 18h2v1h-2zM16 18h1v1h-1zM20 18h1v1h-1zM8 20h1v1H8zM10 20h4v1h-4zM15 20h2v1h-2zM19 20h2v1h-2z" fill="#000000"/>
             </svg>
           </div>
         </div>
