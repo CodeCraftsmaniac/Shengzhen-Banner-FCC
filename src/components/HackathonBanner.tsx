@@ -220,53 +220,53 @@ const HackathonBanner = () => {
         </div>
         
         {/* HERO TEXT */}
-        <div className="text-center mb-5">
-          <h2 
-            className="text-5xl font-black leading-none mb-2" 
-            style={{ 
-              fontFamily: "'Orbitron', sans-serif",
-              letterSpacing: '-0.02em'
-            }}
-          >
-            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>From </span>
-            <span 
+        <div className="text-center mb-6 px-4">
+          <div className="inline-block">
+            <h2 
+              className="text-4xl font-extrabold leading-tight tracking-tight" 
               style={{ 
-                color: '#FFB432', 
-                textShadow: '0 0 40px rgba(255,180,50,0.7), 0 0 80px rgba(255,180,50,0.4), 0 4px 20px rgba(0,0,0,0.5)',
-                background: 'linear-gradient(180deg, #FFD700 0%, #FFB432 50%, #f59e0b 100%)',
+                fontFamily: "'Exo 2', 'Orbitron', sans-serif",
+              }}
+            >
+              <span className="text-white" style={{ textShadow: '0 2px 15px rgba(0,0,0,0.4)' }}>From </span>
+              <span 
+                style={{ 
+                  background: 'linear-gradient(135deg, #FFD700 0%, #FFB432 40%, #f59e0b 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  textShadow: 'none',
+                  padding: '0 2px'
+                }}
+              >UI</span>
+              <span className="text-white" style={{ textShadow: '0 2px 15px rgba(0,0,0,0.4)' }}> to</span>
+            </h2>
+          </div>
+          <div className="mt-1">
+            <h2 
+              className="text-4xl font-extrabold leading-tight tracking-tight" 
+              style={{ 
+                fontFamily: "'Exo 2', 'Orbitron', sans-serif",
+                background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                filter: 'drop-shadow(0 0 20px rgba(255,180,50,0.5))'
               }}
-            >UI</span>
-            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to</span>
-          </h2>
-          <h2 
-            className="text-5xl font-black leading-none" 
-            style={{ 
-              fontFamily: "'Orbitron', sans-serif",
-              background: 'linear-gradient(180deg, #a3e635 0%, #22c55e 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              filter: 'drop-shadow(0 0 25px rgba(163,230,53,0.6))',
-              letterSpacing: '-0.02em'
-            }}
-          >Multi-Chain</h2>
+            >Multi-Chain</h2>
+          </div>
           <h3 
-            className="text-xl mt-2 font-medium tracking-wider" 
+            className="text-lg mt-3 font-medium tracking-widest uppercase" 
             style={{ 
-              fontFamily: "'Orbitron', sans-serif", 
-              color: 'rgba(255,255,255,0.4)',
-              textShadow: '0 2px 10px rgba(0,0,0,0.3)'
+              fontFamily: "'Exo 2', sans-serif", 
+              color: 'rgba(255,255,255,0.5)',
+              letterSpacing: '0.15em'
             }}
           >Build EventFi End-to-End</h3>
           <div 
-            className="text-right pr-6 -mt-3 text-sm italic" 
+            className="text-right pr-8 mt-1 text-xs font-light" 
             style={{ 
-              background: 'linear-gradient(90deg, #ec4899, #a3e635)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              opacity: 0.7
+              color: '#ec4899',
+              opacity: 0.6,
+              fontFamily: "'Exo 2', sans-serif",
+              fontStyle: 'italic'
             }}
           >AI~</div>
         </div>
