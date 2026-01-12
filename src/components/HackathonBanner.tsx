@@ -183,9 +183,9 @@ const HackathonBanner = () => {
           </div>
         </div>
         
-        {/* TITLE SECTION - 75% width centered (15% space each side) */}
-        <div className="text-center mb-5" style={{ width: '75%', margin: '0 auto' }}>
-          <h1 className="text-3xl font-black mb-3 tracking-tight whitespace-nowrap" style={{ fontFamily: "'Exo 2', sans-serif" }}>
+        {/* TITLE SECTION - 90% width centered (5% space each side) */}
+        <div className="text-center mb-5" style={{ width: '90%', margin: '0 auto' }}>
+          <h1 className="text-2xl font-black mb-3 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
             <span 
               style={{ 
                 color: '#FFB432', 
@@ -198,7 +198,7 @@ const HackathonBanner = () => {
                 color: '#ec4899',
                 textShadow: '0 0 20px rgba(236,72,153,0.6)'
               }} 
-              className="mx-2"
+              className="mx-1"
             >×</span>
             <span 
               style={{ 
@@ -207,10 +207,10 @@ const HackathonBanner = () => {
                 fontSize: '1.1em'
               }}
             >Web3</span>
-            <span className="text-white ml-2" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}> EventFi Builders</span>
+            <span className="text-white ml-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}> EventFi Builders</span>
           </h1>
           <p className="text-white/45 text-xs mb-1 tracking-wide">Building the next generation of</p>
-          <p className="text-lg font-bold whitespace-nowrap">
+          <p className="text-base font-bold">
             <span style={{ 
               color: '#a3e635',
               textShadow: '0 0 15px rgba(163,230,53,0.4)'
@@ -219,10 +219,10 @@ const HackathonBanner = () => {
           </p>
         </div>
         
-        {/* HERO TEXT - 80% width centered (10% space each side) */}
-        <div className="text-center mb-5" style={{ width: '80%', margin: '0 auto' }}>
+        {/* HERO TEXT - 90% width centered (5% space each side) */}
+        <div className="text-center mb-5" style={{ width: '90%', margin: '0 auto' }}>
           <h2 
-            className="text-6xl font-black leading-none whitespace-nowrap" 
+            className="text-4xl font-black leading-none" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
             }}
@@ -247,7 +247,7 @@ const HackathonBanner = () => {
             >Multi-Chain</span>
           </h2>
           <h3 
-            className="text-lg mt-3 font-semibold tracking-widest uppercase" 
+            className="text-base mt-3 font-semibold tracking-widest uppercase" 
             style={{ 
               fontFamily: "'Exo 2', sans-serif", 
               color: 'rgba(255,255,255,0.5)',
