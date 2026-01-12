@@ -222,7 +222,7 @@ const HackathonBanner = () => {
         {/* HERO TEXT - 90% width centered (5% space each side) */}
         <div className="text-center mb-5" style={{ width: '90%', margin: '0 auto' }}>
           <h2 
-            className="text-4xl font-black leading-none" 
+            className="text-3xl font-black leading-none whitespace-nowrap flex items-center justify-center" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
             }}
