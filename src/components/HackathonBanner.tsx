@@ -265,57 +265,63 @@ const HackathonBanner = () => {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-4 mb-3 text-xs text-white/80 flex-wrap">
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 256 417" fill="none">
-                <path d="M127.961 0L125.166 9.5V285.168L127.961 287.958L255.923 212.32L127.961 0Z" fill="#627EEA"/>
-                <path d="M127.961 0L0 212.32L127.961 287.958V154.158V0Z" fill="#8C8C8C"/>
-                <path d="M127.961 312.187L126.386 314.107V412.306L127.961 416.905L256 236.587L127.961 312.187Z" fill="#627EEA"/>
-                <path d="M127.961 416.905V312.187L0 236.587L127.961 416.905Z" fill="#8C8C8C"/>
-                <path d="M127.961 287.958L255.923 212.32L127.961 154.158V287.958Z" fill="#3C3C3B"/>
-                <path d="M0 212.32L127.961 287.958V154.158L0 212.32Z" fill="#141414"/>
-              </svg>
-              Ethereum
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 126 126" fill="none">
-                <circle cx="63" cy="63" r="63" fill="#F3BA2F"/>
-                <path d="M63 36.4L48.4 51L42.4 45L63 24.4L83.6 45L77.6 51L63 36.4ZM36.4 63L30.4 57L24.4 63L30.4 69L36.4 63ZM48.4 75L63 89.6L77.6 75L83.6 81L63 101.6L42.4 81L48.4 75ZM95.6 63L89.6 57L83.6 63L89.6 69L95.6 63ZM71 63L63 55L55 63L63 71L71 63Z" fill="white"/>
-              </svg>
-              BSC
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 28 28" fill="none">
-                <rect width="28" height="28" rx="6" fill="#FF0420"/>
-                <path d="M14 6L9 13.5L14 17L19 13.5L14 6Z" fill="white"/>
-                <path d="M14 18.5L9 15L14 22L19 15L14 18.5Z" fill="white" fillOpacity="0.7"/>
-              </svg>
-              OP
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 111 111" fill="none">
-                <circle cx="55.5" cy="55.5" r="55.5" fill="#0052FF"/>
-                <path d="M55.5 16C33.684 16 16 33.684 16 55.5C16 77.316 33.684 95 55.5 95C77.316 95 95 77.316 95 55.5C95 33.684 77.316 16 55.5 16ZM55.5 79C42.521 79 32 68.479 32 55.5C32 42.521 42.521 32 55.5 32C68.479 32 79 42.521 79 55.5C79 68.479 68.479 79 55.5 79Z" fill="white"/>
-              </svg>
-              Base
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 40 40" fill="none">
-                <circle cx="20" cy="20" r="20" fill="#213147"/>
-                <path d="M20 8L28 24L24.5 26L20 18L15.5 26L12 24L20 8Z" fill="#12AAFF"/>
-                <path d="M20 20L25 30H22L20 26L18 30H15L20 20Z" fill="white"/>
-              </svg>
-              Arbitrum
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="12" fill="#1a1a2e"/>
-                <path d="M7 10C7 8.343 8.343 7 10 7H11V9H10C9.448 9 9 9.448 9 10V11H11V13H9V17H7V10Z" fill="#a3e635"/>
-                <path d="M17 14C17 15.657 15.657 17 14 17H13V15H14C14.552 15 15 14.552 15 14V13H13V11H15V7H17V14Z" fill="#a3e635"/>
-                <path d="M10 13H14V11H10V13Z" fill="#a3e635"/>
-              </svg>
-              Dapplink
-            </span>
+          <div className="mb-3 text-xs text-white/80">
+            {/* Row 1: Ethereum, BSC, OP, Base */}
+            <div className="flex items-center justify-center gap-5 mb-2">
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 256 417" fill="none">
+                  <path d="M127.961 0L125.166 9.5V285.168L127.961 287.958L255.923 212.32L127.961 0Z" fill="#627EEA"/>
+                  <path d="M127.961 0L0 212.32L127.961 287.958V154.158V0Z" fill="#8C8C8C"/>
+                  <path d="M127.961 312.187L126.386 314.107V412.306L127.961 416.905L256 236.587L127.961 312.187Z" fill="#627EEA"/>
+                  <path d="M127.961 416.905V312.187L0 236.587L127.961 416.905Z" fill="#8C8C8C"/>
+                  <path d="M127.961 287.958L255.923 212.32L127.961 154.158V287.958Z" fill="#3C3C3B"/>
+                  <path d="M0 212.32L127.961 287.958V154.158L0 212.32Z" fill="#141414"/>
+                </svg>
+                Ethereum
+              </span>
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 126 126" fill="none">
+                  <circle cx="63" cy="63" r="63" fill="#F3BA2F"/>
+                  <path d="M63 36.4L48.4 51L42.4 45L63 24.4L83.6 45L77.6 51L63 36.4ZM36.4 63L30.4 57L24.4 63L30.4 69L36.4 63ZM48.4 75L63 89.6L77.6 75L83.6 81L63 101.6L42.4 81L48.4 75ZM95.6 63L89.6 57L83.6 63L89.6 69L95.6 63ZM71 63L63 55L55 63L63 71L71 63Z" fill="white"/>
+                </svg>
+                BSC
+              </span>
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 28 28" fill="none">
+                  <rect width="28" height="28" rx="6" fill="#FF0420"/>
+                  <path d="M14 6L9 13.5L14 17L19 13.5L14 6Z" fill="white"/>
+                  <path d="M14 18.5L9 15L14 22L19 15L14 18.5Z" fill="white" fillOpacity="0.7"/>
+                </svg>
+                OP
+              </span>
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 111 111" fill="none">
+                  <circle cx="55.5" cy="55.5" r="55.5" fill="#0052FF"/>
+                  <path d="M55.5 16C33.684 16 16 33.684 16 55.5C16 77.316 33.684 95 55.5 95C77.316 95 95 77.316 95 55.5C95 33.684 77.316 16 55.5 16ZM55.5 79C42.521 79 32 68.479 32 55.5C32 42.521 42.521 32 55.5 32C68.479 32 79 42.521 79 55.5C79 68.479 68.479 79 55.5 79Z" fill="white"/>
+                </svg>
+                Base
+              </span>
+            </div>
+            {/* Row 2: Arbitrum, Dapplink */}
+            <div className="flex items-center justify-center gap-5">
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="20" fill="#213147"/>
+                  <path d="M20 8L28 24L24.5 26L20 18L15.5 26L12 24L20 8Z" fill="#12AAFF"/>
+                  <path d="M20 20L25 30H22L20 26L18 30H15L20 20Z" fill="white"/>
+                </svg>
+                Arbitrum
+              </span>
+              <span className="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="12" fill="#1a1a2e"/>
+                  <path d="M7 10C7 8.343 8.343 7 10 7H11V9H10C9.448 9 9 9.448 9 10V11H11V13H9V17H7V10Z" fill="#a3e635"/>
+                  <path d="M17 14C17 15.657 15.657 17 14 17H13V15H14C14.552 15 15 14.552 15 14V13H13V11H15V7H17V14Z" fill="#a3e635"/>
+                  <path d="M10 13H14V11H10V13Z" fill="#a3e635"/>
+                </svg>
+                Dapplink
+              </span>
+            </div>
           </div>
           <div className="flex items-center gap-2 text-base">
             <span className="text-2xl">🏆</span>
