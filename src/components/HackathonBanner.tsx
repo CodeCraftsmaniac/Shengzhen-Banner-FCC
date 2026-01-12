@@ -184,27 +184,91 @@ const HackathonBanner = () => {
         </div>
         
         {/* TITLE SECTION */}
-        <div className="text-center mb-4">
-          <h1 className="text-2xl font-black mb-2">
-            <span style={{ color: '#FFB432' }}>AI</span>
-            <span style={{ color: '#ec4899' }} className="mx-2">×</span>
-            <span style={{ color: '#a3e635' }}>Web3</span>
-            <span className="text-white"> EventFi Builders</span>
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-black mb-3 tracking-tight">
+            <span 
+              style={{ 
+                color: '#FFB432', 
+                textShadow: '0 0 30px rgba(255,180,50,0.6), 0 0 60px rgba(255,180,50,0.3)',
+                letterSpacing: '0.02em'
+              }}
+            >AI</span>
+            <span 
+              style={{ 
+                color: '#ec4899',
+                textShadow: '0 0 20px rgba(236,72,153,0.5)'
+              }} 
+              className="mx-3"
+            >×</span>
+            <span 
+              style={{ 
+                color: '#a3e635',
+                textShadow: '0 0 30px rgba(163,230,53,0.6), 0 0 60px rgba(163,230,53,0.3)',
+                letterSpacing: '0.02em'
+              }}
+            >Web3</span>
+            <span className="text-white ml-2" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.3)' }}> EventFi Builders</span>
           </h1>
-          <p className="text-white/60 text-sm">Building the next generation of</p>
-          <p className="text-base font-semibold">
-            <span style={{ color: '#a3e635' }}>Multi-Chain EventFi Infrastructure</span>
-            <span className="text-white/60"> & Web3 UX</span>
+          <p className="text-white/50 text-sm mb-1 tracking-wide">Building the next generation of</p>
+          <p className="text-lg font-bold tracking-wide">
+            <span style={{ 
+              color: '#a3e635',
+              textShadow: '0 0 15px rgba(163,230,53,0.4)'
+            }}>Multi-Chain EventFi Infrastructure</span>
+            <span className="text-white/50"> & Web3 UX</span>
           </p>
         </div>
         
         {/* HERO TEXT */}
-        <div className="text-center mb-4">
-          <h2 className="text-4xl font-black leading-tight mb-1" style={{ fontFamily: "'Orbitron', sans-serif" }}>
-            From <span style={{ color: '#FFB432', textShadow: '0 0 25px rgba(255,180,50,0.5)' }}>UI</span> to <span style={{ color: '#a3e635', textShadow: '0 0 25px rgba(163,230,53,0.5)' }}>Multi-Chain</span>
+        <div className="text-center mb-5">
+          <h2 
+            className="text-5xl font-black leading-none mb-2" 
+            style={{ 
+              fontFamily: "'Orbitron', sans-serif",
+              letterSpacing: '-0.02em'
+            }}
+          >
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>From </span>
+            <span 
+              style={{ 
+                color: '#FFB432', 
+                textShadow: '0 0 40px rgba(255,180,50,0.7), 0 0 80px rgba(255,180,50,0.4), 0 4px 20px rgba(0,0,0,0.5)',
+                background: 'linear-gradient(180deg, #FFD700 0%, #FFB432 50%, #f59e0b 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 20px rgba(255,180,50,0.5))'
+              }}
+            >UI</span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to</span>
           </h2>
-          <h3 className="text-xl" style={{ fontFamily: "'Orbitron', sans-serif", color: 'rgba(255,255,255,0.5)' }}>Build EventFi End-to-End</h3>
-          <div className="text-right pr-4 -mt-4" style={{ color: '#ec4899', opacity: 0.6 }}>AI~</div>
+          <h2 
+            className="text-5xl font-black leading-none" 
+            style={{ 
+              fontFamily: "'Orbitron', sans-serif",
+              background: 'linear-gradient(180deg, #a3e635 0%, #22c55e 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              filter: 'drop-shadow(0 0 25px rgba(163,230,53,0.6))',
+              letterSpacing: '-0.02em'
+            }}
+          >Multi-Chain</h2>
+          <h3 
+            className="text-xl mt-2 font-medium tracking-wider" 
+            style={{ 
+              fontFamily: "'Orbitron', sans-serif", 
+              color: 'rgba(255,255,255,0.4)',
+              textShadow: '0 2px 10px rgba(0,0,0,0.3)'
+            }}
+          >Build EventFi End-to-End</h3>
+          <div 
+            className="text-right pr-6 -mt-3 text-sm italic" 
+            style={{ 
+              background: 'linear-gradient(90deg, #ec4899, #a3e635)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              opacity: 0.7
+            }}
+          >AI~</div>
         </div>
         
         {/* ON-SITE CHECK-IN BONUS - Moved here */}
