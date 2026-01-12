@@ -1,25 +1,37 @@
-import { useRef } from "react";
-import html2canvas from "html2canvas";
+import { useRef, useState } from "react";
+import domtoimage from "dom-to-image-more";
 import heroBg from "@/assets/shenzhen-hero.png";
 import fishcakeLogo from "@/assets/fishcake-logo.png";
 import aiweb3Logo from "@/assets/aiweb3-logo.png";
 
 const HackathonBanner = () => {
   const bannerRef = useRef<HTMLDivElement>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const handleDownload = async () => {
-    if (!bannerRef.current) return;
+    if (!bannerRef.current || isDownloading) return;
     
-    const canvas = await html2canvas(bannerRef.current, {
-      scale: 3, // High resolution (3x for print quality)
-      useCORS: true,
-      backgroundColor: '#0a0f0a',
-    });
-    
-    const link = document.createElement('a');
-    link.download = 'hackathon-banner.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    setIsDownloading(true);
+    try {
+      const dataUrl = await domtoimage.toPng(bannerRef.current, {
+        quality: 1,
+        width: 480 * 3,
+        height: 1200 * 3,
+        style: {
+          transform: 'scale(3)',
+          transformOrigin: 'top left',
+        },
+      });
+      
+      const link = document.createElement('a');
+      link.download = 'hackathon-banner.png';
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      console.error('Download failed:', error);
+    } finally {
+      setIsDownloading(false);
+    }
   };
   // 80cm x 200cm = 1:2.5 aspect ratio (vertical/portrait)
   // Using 480px x 1200px for web preview
@@ -28,7 +40,8 @@ const HackathonBanner = () => {
       {/* Download Button */}
       <button
         onClick={handleDownload}
-        className="px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2 transition-all hover:scale-105"
+        disabled={isDownloading}
+        className="px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2 transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
         style={{
           background: 'linear-gradient(135deg, #a3e635 0%, #22c55e 100%)',
           color: '#0a1510',
@@ -40,7 +53,7 @@ const HackathonBanner = () => {
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        Download Banner (PNG)
+        {isDownloading ? 'Generating...' : 'Download Banner (PNG)'}
       </button>
       
       <div
