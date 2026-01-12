@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import domtoimage from "dom-to-image-more";
+import { toPng } from "html-to-image";
 import heroBg from "@/assets/shenzhen-hero.png";
 import fishcakeLogo from "@/assets/fishcake-logo.png";
 import aiweb3Logo from "@/assets/aiweb3-logo.png";
@@ -13,14 +13,10 @@ const HackathonBanner = () => {
     
     setIsDownloading(true);
     try {
-      const dataUrl = await domtoimage.toPng(bannerRef.current, {
-        quality: 1,
-        width: 480 * 3,
-        height: 1200 * 3,
-        style: {
-          transform: 'scale(3)',
-          transformOrigin: 'top left',
-        },
+      const dataUrl = await toPng(bannerRef.current, {
+        cacheBust: true,
+        pixelRatio: 3,
+        backgroundColor: '#0a0f0a',
       });
       
       const link = document.createElement('a');
