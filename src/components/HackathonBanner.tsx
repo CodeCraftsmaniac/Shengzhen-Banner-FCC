@@ -183,77 +183,85 @@ const HackathonBanner = () => {
           </div>
         </div>
         
-        {/* TITLE SECTION */}
-        <div className="text-center mb-4">
-          <h1 className="text-2xl font-black mb-2 tracking-tight">
+        {/* TITLE SECTION - 75% width centered (15% space each side) */}
+        <div className="text-center mb-5" style={{ width: '75%', margin: '0 auto' }}>
+          <h1 className="text-3xl font-black mb-3 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
             <span 
               style={{ 
                 color: '#FFB432', 
-                textShadow: '0 0 25px rgba(255,180,50,0.6)',
+                textShadow: '0 0 30px rgba(255,180,50,0.7), 0 0 60px rgba(255,180,50,0.3)',
+                fontSize: '1.1em'
               }}
             >AI</span>
             <span 
               style={{ 
                 color: '#ec4899',
-                textShadow: '0 0 15px rgba(236,72,153,0.5)'
+                textShadow: '0 0 20px rgba(236,72,153,0.6)'
               }} 
               className="mx-2"
             >×</span>
             <span 
               style={{ 
                 color: '#a3e635',
-                textShadow: '0 0 25px rgba(163,230,53,0.6)',
+                textShadow: '0 0 30px rgba(163,230,53,0.7), 0 0 60px rgba(163,230,53,0.3)',
+                fontSize: '1.1em'
               }}
             >Web3</span>
-            <span className="text-white ml-1" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}> EventFi Builders</span>
+            <span className="text-white ml-2" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}> EventFi Builders</span>
           </h1>
-          <p className="text-white/50 text-xs mb-0.5">Building the next generation of</p>
-          <p className="text-sm font-semibold">
-            <span style={{ color: '#a3e635' }}>Multi-Chain EventFi Infrastructure</span>
+          <p className="text-white/45 text-xs mb-1 tracking-wide">Building the next generation of</p>
+          <p className="text-lg font-bold">
+            <span style={{ 
+              color: '#a3e635',
+              textShadow: '0 0 15px rgba(163,230,53,0.4)'
+            }}>Multi-Chain EventFi Infrastructure</span>
             <span className="text-white/50"> & Web3 UX</span>
           </p>
         </div>
         
-        {/* HERO TEXT */}
-        <div className="text-center mb-4">
+        {/* HERO TEXT - 80% width centered (10% space each side) */}
+        <div className="text-center mb-5" style={{ width: '80%', margin: '0 auto' }}>
           <h2 
-            className="text-5xl font-black leading-none" 
+            className="text-6xl font-black leading-none" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
             }}
           >
-            <span className="text-white">From </span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>From </span>
             <span 
               style={{ 
                 background: 'linear-gradient(135deg, #FFD700 0%, #FFB432 40%, #f59e0b 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 15px rgba(255,180,50,0.5))'
               }}
             >UI</span>
-            <span className="text-white"> to</span>
+            <span className="text-white" style={{ textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}> to</span>
           </h2>
           <h2 
-            className="text-5xl font-black leading-none mt-0" 
+            className="text-6xl font-black leading-tight mt-1" 
             style={{ 
               fontFamily: "'Exo 2', 'Orbitron', sans-serif",
               background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
+              filter: 'drop-shadow(0 0 20px rgba(163,230,53,0.5))'
             }}
           >Multi-Chain</h2>
           <h3 
-            className="text-base mt-2 font-medium tracking-widest uppercase" 
+            className="text-lg mt-3 font-semibold tracking-widest uppercase" 
             style={{ 
               fontFamily: "'Exo 2', sans-serif", 
-              color: 'rgba(255,255,255,0.45)',
-              letterSpacing: '0.12em'
+              color: 'rgba(255,255,255,0.5)',
+              letterSpacing: '0.15em',
+              textShadow: '0 2px 10px rgba(0,0,0,0.3)'
             }}
           >Build EventFi End-to-End</h3>
           <div 
-            className="text-right pr-4 -mt-1 text-xs" 
+            className="text-right pr-6 mt-1 text-sm" 
             style={{ 
               color: '#ec4899',
-              opacity: 0.5,
+              opacity: 0.6,
               fontStyle: 'italic'
             }}
           >AI~</div>
