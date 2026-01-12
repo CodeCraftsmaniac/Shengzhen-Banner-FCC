@@ -207,8 +207,33 @@ const HackathonBanner = () => {
           <div className="text-right pr-4 -mt-4" style={{ color: '#ec4899', opacity: 0.6 }}>AI~</div>
         </div>
         
+        {/* ON-SITE CHECK-IN BONUS - Moved here */}
+        <div 
+          className="rounded-2xl p-4 flex items-center justify-between mb-4"
+          style={{ 
+            background: 'linear-gradient(135deg, #FFB432 0%, #f59e0b 30%, #a3e635 75%, #22c55e 100%)',
+            boxShadow: '0 8px 40px rgba(163,230,53,0.25), 0 4px 20px rgba(255,180,50,0.2)'
+          }}
+        >
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-xl">🎁</span>
+              <span className="font-black text-base" style={{ color: '#0a1510' }}>On-Site Check-In Bonus</span>
+            </div>
+            <p style={{ color: '#1a2e0a' }} className="text-xs font-medium">Scan to Register →</p>
+            <p className="font-black text-2xl" style={{ color: '#0a1510' }}>Get 30 FCC</p>
+            <p className="text-[10px] font-medium" style={{ color: 'rgba(10,21,16,0.7)' }}>Limited to first 200 attendees</p>
+          </div>
+          <div className="w-20 h-20 bg-white rounded-xl p-1.5 flex-shrink-0" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.25)' }}>
+            <svg viewBox="0 0 21 21" className="w-full h-full">
+              <rect fill="white" width="21" height="21"/>
+              <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 0h1v1h-1zM12 0h1v2h-1zM8 3h1v1H8zM10 3h2v1h-2zM8 5h3v1H8zM12 5h1v1h-1zM0 8h2v1H0zM3 8h2v1H3zM6 8h1v1H6zM8 8h2v1H8zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM0 10h1v1H0zM2 10h1v1H2zM4 10h2v1H4zM8 10h1v2H8zM10 10h1v1h-1zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h3v1h-3zM0 12h1v1H0zM3 12h3v1H3zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h1v1h-1zM8 14h1v1H8zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h2v1h-2zM8 16h2v1H8zM11 16h1v1h-1zM14 16h1v2h-1zM16 16h1v1h-1zM18 16h1v3h-1zM20 16h1v1h-1zM8 18h2v1H8zM11 18h2v1h-2zM16 18h1v1h-1zM20 18h1v1h-1zM8 20h1v1H8zM10 20h4v1h-4zM15 20h2v1h-2zM19 20h2v1h-2z" fill="#0a1510"/>
+            </svg>
+          </div>
+        </div>
+        
         {/* SPACER FOR CITYSCAPE */}
-        <div style={{ height: '180px' }} />
+        <div style={{ height: '100px' }} />
         
         {/* TRACK 1 - Multi-Chain */}
         <div 
@@ -288,32 +313,6 @@ const HackathonBanner = () => {
           <p className="text-sm text-white/60">Build real products · Ship on-chain · Scale across chains</p>
         </div>
         
-        {/* FOOTER - QR Section */}
-        <div className="mt-auto">
-          <div 
-            className="rounded-2xl p-5 flex items-center justify-between"
-            style={{ 
-              background: 'linear-gradient(135deg, #FFB432 0%, #f59e0b 30%, #a3e635 75%, #22c55e 100%)',
-              boxShadow: '0 8px 40px rgba(163,230,53,0.25), 0 4px 20px rgba(255,180,50,0.2)'
-            }}
-          >
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-2xl">🎁</span>
-                <span className="font-black text-lg" style={{ color: '#0a1510' }}>On-Site Check-In Bonus</span>
-              </div>
-              <p style={{ color: '#1a2e0a' }} className="text-sm font-medium">Scan to Register →</p>
-              <p className="font-black text-3xl" style={{ color: '#0a1510' }}>Get 30 FCC</p>
-              <p className="text-xs font-medium" style={{ color: 'rgba(10,21,16,0.7)' }}>Limited to first 200 attendees</p>
-            </div>
-            <div className="w-24 h-24 bg-white rounded-xl p-1.5 flex-shrink-0" style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.25)' }}>
-              <svg viewBox="0 0 21 21" className="w-full h-full">
-                <rect fill="white" width="21" height="21"/>
-                <path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 0h1v1h-1zM12 0h1v2h-1zM8 3h1v1H8zM10 3h2v1h-2zM8 5h3v1H8zM12 5h1v1h-1zM0 8h2v1H0zM3 8h2v1H3zM6 8h1v1H6zM8 8h2v1H8zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h1v1h-1zM0 10h1v1H0zM2 10h1v1H2zM4 10h2v1H4zM8 10h1v2H8zM10 10h1v1h-1zM12 10h3v1h-3zM16 10h1v1h-1zM18 10h3v1h-3zM0 12h1v1H0zM3 12h3v1H3zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h3v1h-3zM18 12h1v1h-1zM20 12h1v1h-1zM8 14h1v1H8zM10 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h2v1h-2zM8 16h2v1H8zM11 16h1v1h-1zM14 16h1v2h-1zM16 16h1v1h-1zM18 16h1v3h-1zM20 16h1v1h-1zM8 18h2v1H8zM11 18h2v1h-2zM16 18h1v1h-1zM20 18h1v1h-1zM8 20h1v1H8zM10 20h4v1h-4zM15 20h2v1h-2zM19 20h2v1h-2z" fill="#0a1510"/>
-              </svg>
-            </div>
-          </div>
-        </div>
         
       </div>
     </div>
