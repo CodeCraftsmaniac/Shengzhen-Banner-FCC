@@ -207,7 +207,7 @@ const HackathonBanner = () => {
                 fontSize: '1.1em'
               }}
             >Web3</span>
-            <span className="text-white ml-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)' }}> EventFi Builders</span>
+            <span className="text-white ml-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.4)', fontSize: '1.15em' }}> EventFi Builders</span>
           </h1>
           <p className="text-white/45 text-xs mb-1 tracking-wide">Building the next generation of</p>
           <p className="text-base font-bold">
