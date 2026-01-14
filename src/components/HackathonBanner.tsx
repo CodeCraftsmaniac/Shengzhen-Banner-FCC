@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
+import { jsPDF } from "jspdf";
 import heroBg from "@/assets/shenzhen-hero.png";
 import fishcakeLogo from "@/assets/fishcake-logo.png";
 import aiweb3Logo from "@/assets/aiweb3-logo.png";
@@ -87,6 +88,178 @@ const HackathonBanner = () => {
     }
   };
 
+  const handlePDFDownload = async () => {
+    if (!bannerRef.current || isDownloading) return;
+
+    setIsDownloading(true);
+
+    try {
+      // Wait for all images in the banner to fully load
+      const images = bannerRef.current.querySelectorAll('img');
+      const imageLoadPromises = Array.from(images).map((img) => {
+        if (img.complete) return Promise.resolve();
+        return new Promise<void>((resolve) => {
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+        });
+      });
+      await Promise.all(imageLoadPromises);
+
+      // FIX: Temporarily convert gradient text to solid colors during capture
+      // This fixes the issue where -webkit-background-clip: text doesn't render
+      const elementsToFix: Array<{
+        el: HTMLElement, styles: {
+          background: string;
+          webkitBackgroundClip: string;
+          backgroundClip: string;
+          webkitTextFillColor: string;
+          color: string;
+          filter: string;
+        }
+      }> = [];
+
+      // Find all elements with gradient text and store their original styles
+      bannerRef.current.querySelectorAll('*').forEach((el) => {
+        const htmlEl = el as HTMLElement;
+        const computedStyle = window.getComputedStyle(htmlEl);
+
+        // Check if element uses background-clip: text (gradient text effect)
+        if (computedStyle.webkitBackgroundClip === 'text' ||
+          computedStyle.backgroundClip === 'text' ||
+          htmlEl.style.webkitBackgroundClip === 'text' ||
+          htmlEl.style.backgroundClip === 'text') {
+
+          // Store original styles
+          elementsToFix.push({
+            el: htmlEl,
+            styles: {
+              background: htmlEl.style.background,
+              webkitBackgroundClip: htmlEl.style.webkitBackgroundClip,
+              backgroundClip: htmlEl.style.backgroundClip,
+              webkitTextFillColor: htmlEl.style.webkitTextFillColor,
+              color: htmlEl.style.color,
+              filter: htmlEl.style.filter,
+            }
+          });
+
+          // Determine fallback color from the gradient
+          let fallbackColor = '#ffffff';
+          const bgStyle = htmlEl.style.background || computedStyle.background;
+
+          if (bgStyle.includes('#FFD700') || bgStyle.includes('#FFB432') || bgStyle.includes('255,180,50')) {
+            fallbackColor = '#FFB432'; // Golden
+          } else if (bgStyle.includes('#a3e635') || bgStyle.includes('163,230,53') || bgStyle.includes('#22c55e')) {
+            fallbackColor = '#a3e635'; // Lime green
+          } else if (bgStyle.includes('#ec4899') || bgStyle.includes('236,72,153')) {
+            fallbackColor = '#ec4899'; // Pink
+          } else if (bgStyle.includes('#1a2e1a') || bgStyle.includes('#0a1510')) {
+            fallbackColor = '#1a2e1a'; // Dark green (for "30 FCC")
+          }
+
+          // Apply solid color instead of gradient
+          htmlEl.style.background = 'none';
+          htmlEl.style.webkitBackgroundClip = 'unset';
+          htmlEl.style.backgroundClip = 'unset';
+          htmlEl.style.webkitTextFillColor = fallbackColor;
+          htmlEl.style.color = fallbackColor;
+          htmlEl.style.filter = 'none';
+        }
+      });
+
+      // Give browser time to apply style changes
+      await new Promise(resolve => setTimeout(resolve, 200));
+
+      // Generate the highest quality image possible for PDF
+      const MAX_HEIGHT = 15000;
+      const originalHeight = 1200;
+      const pixelRatio = Math.min(20, MAX_HEIGHT / originalHeight);
+
+      console.log(`Generating PDF with pixel ratio: ${pixelRatio}`);
+
+      let dataUrl = '';
+      try {
+        dataUrl = await toPng(bannerRef.current!, {
+          cacheBust: true,
+          pixelRatio: pixelRatio,
+          backgroundColor: '#0a0f0a',
+          width: 480,
+          height: 1200,
+        });
+        console.log(`Generated image size: ${(dataUrl.length / 1024 / 1024).toFixed(2)}MB`);
+      } finally {
+        // ALWAYS restore original styles, even if capture fails
+        elementsToFix.forEach(({ el, styles }) => {
+          el.style.background = styles.background;
+          el.style.webkitBackgroundClip = styles.webkitBackgroundClip;
+          el.style.backgroundClip = styles.backgroundClip;
+          el.style.webkitTextFillColor = styles.webkitTextFillColor;
+          el.style.color = styles.color;
+          el.style.filter = styles.filter;
+        });
+      }
+
+      if (!dataUrl || dataUrl.length < 100000) {
+        throw new Error('Failed to generate valid image');
+      }
+
+      // Banner dimensions: 80cm x 200cm (width x height)
+      const pdfWidthMM = 800;
+      const pdfHeightMM = 2000;
+
+      // Create PDF with maximum quality settings
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: [pdfWidthMM, pdfHeightMM],
+        compress: false,
+      });
+
+      // Add the image to fill the entire PDF page with maximum quality
+      pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidthMM, pdfHeightMM, undefined, 'NONE');
+
+      // Generate filename with timestamp
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const filename = `hackathon-banner-PrintMax-${timestamp}.pdf`;
+
+      // Try to save to disk via local helper server first
+      try {
+        const pdfBlob = pdf.output('blob');
+        const pdfDataUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result as string);
+          reader.readAsDataURL(pdfBlob);
+        });
+
+        const response = await fetch('http://localhost:3333/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: filename,
+            dataUrl: pdfDataUrl
+          })
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          alert(`PDF saved successfully to: ${result.path}`);
+          return;
+        }
+      } catch (e) {
+        console.warn('Local save server not running, using browser download', e);
+      }
+
+      // Fallback to browser download
+      pdf.save(filename);
+      alert(`PDF downloaded: ${filename}\nDimensions: 80cm × 200cm (Print-ready)`);
+
+    } catch (error) {
+      console.error('PDF generation failed:', error);
+      alert(`Failed to generate PDF. Please try again.`);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   // 80cm x 200cm (approx 31.5" x 78.75")
   // Using 480px base width for preview.
 
@@ -132,6 +305,33 @@ const HackathonBanner = () => {
             </div>
           </button>
         ))}
+        {/* PDF Export Button - Print Max Quality */}
+        <button
+          onClick={handlePDFDownload}
+          disabled={isDownloading}
+          className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex flex-col items-center leading-none gap-1"
+          style={{
+            background: 'linear-gradient(135deg, rgba(255,100,50,0.2) 0%, rgba(255,180,50,0.2) 100%)',
+            color: '#FFB432',
+            border: '1px solid rgba(255,180,50,0.4)',
+            minWidth: '80px',
+            boxShadow: '0 0 12px rgba(255,180,50,0.15)'
+          }}
+        >
+          <span className="flex items-center gap-1">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+            PDF
+          </span>
+          <div className="flex gap-1">
+            <span className="text-[9px] opacity-60 font-normal">Print Max</span>
+            <span className="text-[9px] opacity-40 font-normal">| 80×200cm</span>
+          </div>
+        </button>
       </div>
 
       <div
@@ -681,7 +881,7 @@ const HackathonBanner = () => {
                   WebkitTextFillColor: 'transparent',
                   filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.6))'
                 }}
-              >AIWEB3</span>
+              >AI-Chain</span>
             </div>
           </div>
 
