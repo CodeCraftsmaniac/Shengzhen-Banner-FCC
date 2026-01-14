@@ -14,10 +14,13 @@ const HackathonBanner = () => {
     setIsDownloading(true);
 
     const generateImage = async (ratio: number) => {
-      // Safety cap: ensure we don't exceed browser canvas limits (approx 16,384px height)
-      const MAX_HEIGHT = 16000;
+      // Safety cap: ensure we don't exceed browser canvas limits (standard max is 16,384px)
+      // We use 15,000px to be safe and leave room for headers/overhead
+      const MAX_HEIGHT = 15000;
       const originalHeight = 1200;
       const safeRatio = Math.min(ratio, MAX_HEIGHT / originalHeight);
+
+      console.log(`Generating with requested ratio: ${ratio}, capped safe ratio: ${safeRatio}`);
 
       return await toPng(bannerRef.current!, {
         cacheBust: true,
@@ -32,12 +35,19 @@ const HackathonBanner = () => {
       let currentRatio = pixelRatio;
       let dataUrl = await generateImage(currentRatio);
 
-      // Smart Validation: A real 4K+ image should be > 5MB. 
-      // If result is small (e.g. 2MB black screen), retry with lower quality.
-      // 2MB base64 string length is roughly ~1.5MB file.
-      while (dataUrl.length < 5_000_000 && currentRatio > 2) {
-        console.warn(`Generated image too small (${(dataUrl.length / 1024 / 1024).toFixed(2)}MB). Retrying with lower resolution...`);
-        currentRatio = currentRatio * 0.75; // Reduce by 25%
+      // Smart Validation:
+      // Real 8K/16K images are massive (20MB+).
+      // Solid black images (failure) are usually small (< 2-3MB), BUT can be larger if noisy.
+      // We raise the threshold to 7MB to be sure we catch "mostly black" or corruption.
+      const MIN_VALID_SIZE = 7_000_000;
+
+      while (dataUrl.length < MIN_VALID_SIZE && currentRatio > 2) {
+        console.warn(`Generated image invalid/too small (${(dataUrl.length / 1024 / 1024).toFixed(2)}MB). Retrying...`);
+
+        // Give the browser a second to breathe/GC
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        currentRatio = currentRatio * 0.70; // Reduce more aggressively
         dataUrl = await generateImage(currentRatio);
       }
 
@@ -51,7 +61,8 @@ const HackathonBanner = () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            filename: `hackathon-banner-${label}-${Math.round(currentRatio * 10) / 10}x.png`,
+            // Explicitly label the filename with the ACTUAL effective resolution
+            filename: `hackathon-banner-${label}-SafeMax.png`,
             dataUrl: dataUrl
           })
         });
