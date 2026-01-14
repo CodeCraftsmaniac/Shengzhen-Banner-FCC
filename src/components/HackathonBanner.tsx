@@ -87,13 +87,14 @@ const HackathonBanner = () => {
     }
   };
 
-  // 80cm x 200cm = 1:2.5 aspect ratio (vertical/portrait)
-  // Using 480px x 1200px for web preview
-  // Resolution Mapping:
-  // 2K Width  (~1920px) -> Ratio 4 (1920px x 4800px)
-  // 4K Width  (~3840px) -> Ratio 8 (3840px x 9600px)
-  // 8K Width  (~7680px) -> Ratio 16 (7680px x 19200px)
-  // 16K Width (~15360px)-> Ratio 32 (15360px x 38400px)
+  // 80cm x 200cm (approx 31.5" x 78.75")
+  // Using 480px base width for preview.
+
+  // DPI to Pixel Calculations:
+  // 72 DPI  (Screen) => ~2268px Height   => Ratio ~1.9
+  // 150 DPI (Print Standard) => ~11811px Height => Ratio ~9.8
+  // 300 DPI (Print Max) => ~23622px Height => Ratio ~19.7 (Capped safely at ~15000px)
+
   return (
     <div className="flex flex-col items-center gap-4">
       {/* Download Options - Premium Control Panel */}
@@ -104,12 +105,11 @@ const HackathonBanner = () => {
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)'
         }}
       >
-        <span className="text-white/50 text-xs font-bold px-2 uppercase tracking-wider">Export Quality:</span>
+        <span className="text-white/50 text-xs font-bold px-2 uppercase tracking-wider">Download:</span>
         {[
-          { label: '2K', ratio: 4, title: 'Preview' },
-          { label: '4K', ratio: 8, title: 'Print' },
-          { label: '8K', ratio: 16, title: 'Ultra' },
-          { label: '16K', ratio: 32, title: 'Max' },
+          { label: 'Screen', ratio: 2, title: '72 DPI', desc: 'Web' },
+          { label: 'Print Standard', ratio: 9.9, title: '150 DPI', desc: '~25MB' },
+          { label: 'Print Max', ratio: 20, title: 'Max DPI', desc: '~30MB+' },
         ].map((opt) => (
           <button
             key={opt.label}
@@ -117,14 +117,19 @@ const HackathonBanner = () => {
             disabled={isDownloading}
             className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex flex-col items-center leading-none gap-1"
             style={{
-              background: 'linear-gradient(135deg, rgba(163,230,53,0.1) 0%, rgba(34,197,94,0.1) 100%)',
-              color: '#a3e635',
-              border: '1px solid rgba(163,230,53,0.2)',
-              minWidth: '60px'
+              background: opt.ratio > 10
+                ? 'linear-gradient(135deg, rgba(236,72,153,0.15) 0%, rgba(163,230,53,0.15) 100%)'
+                : 'linear-gradient(135deg, rgba(163,230,53,0.1) 0%, rgba(34,197,94,0.1) 100%)',
+              color: opt.ratio > 10 ? '#fff' : '#a3e635',
+              border: opt.ratio > 10 ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(163,230,53,0.2)',
+              minWidth: '80px'
             }}
           >
             <span>{opt.label}</span>
-            <span className="text-[9px] opacity-60 font-normal">{opt.title}</span>
+            <div className="flex gap-1">
+              <span className="text-[9px] opacity-60 font-normal">{opt.title}</span>
+              <span className="text-[9px] opacity-40 font-normal">| {opt.desc}</span>
+            </div>
           </button>
         ))}
       </div>
@@ -955,7 +960,7 @@ const HackathonBanner = () => {
             </div>
             <div className="flex items-center gap-3 text-base" style={{ background: 'linear-gradient(90deg, rgba(163,230,53,0.12), transparent)', padding: '12px 16px', borderRadius: '12px', marginTop: '6px', border: '1px solid rgba(163,230,53,0.15)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#FFB432" style={{ filter: 'drop-shadow(0 0 6px rgba(255,180,50,0.8))' }} />
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#FFB432" />
               </svg>
               <span style={{ color: '#a3e635' }} className="font-semibold text-base">Prize Pool:</span>
               <span style={{ color: '#a3e635', textShadow: '0 0 15px rgba(163,230,53,0.5)' }} className="font-black text-2xl">1500 USDT</span>
