@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
+import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
+import SVGGradientText from "./SVGGradientText";
 import heroBg from "@/assets/shenzhen-hero.png";
 import fishcakeLogo from "@/assets/fishcake-logo.png";
 import aiweb3Logo from "@/assets/aiweb3-logo.png";
@@ -105,117 +107,153 @@ const HackathonBanner = () => {
       });
       await Promise.all(imageLoadPromises);
 
-      // FIX: Temporarily convert gradient text to solid colors during capture
-      // This fixes the issue where -webkit-background-clip: text doesn't render
-      const elementsToFix: Array<{
-        el: HTMLElement, styles: {
-          background: string;
-          webkitBackgroundClip: string;
-          backgroundClip: string;
-          webkitTextFillColor: string;
-          color: string;
-          filter: string;
-        }
-      }> = [];
+      // Give browser extra time for all rendering
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      // Find all elements with gradient text and store their original styles
-      bannerRef.current.querySelectorAll('*').forEach((el) => {
-        const htmlEl = el as HTMLElement;
-        const computedStyle = window.getComputedStyle(htmlEl);
-
-        // Check if element uses background-clip: text (gradient text effect)
-        if (computedStyle.webkitBackgroundClip === 'text' ||
-          computedStyle.backgroundClip === 'text' ||
-          htmlEl.style.webkitBackgroundClip === 'text' ||
-          htmlEl.style.backgroundClip === 'text') {
-
-          // Store original styles
-          elementsToFix.push({
-            el: htmlEl,
-            styles: {
-              background: htmlEl.style.background,
-              webkitBackgroundClip: htmlEl.style.webkitBackgroundClip,
-              backgroundClip: htmlEl.style.backgroundClip,
-              webkitTextFillColor: htmlEl.style.webkitTextFillColor,
-              color: htmlEl.style.color,
-              filter: htmlEl.style.filter,
-            }
-          });
-
-          // Determine fallback color from the gradient
-          let fallbackColor = '#ffffff';
-          const bgStyle = htmlEl.style.background || computedStyle.background;
-
-          if (bgStyle.includes('#FFD700') || bgStyle.includes('#FFB432') || bgStyle.includes('255,180,50')) {
-            fallbackColor = '#FFB432'; // Golden
-          } else if (bgStyle.includes('#a3e635') || bgStyle.includes('163,230,53') || bgStyle.includes('#22c55e')) {
-            fallbackColor = '#a3e635'; // Lime green
-          } else if (bgStyle.includes('#ec4899') || bgStyle.includes('236,72,153')) {
-            fallbackColor = '#ec4899'; // Pink
-          } else if (bgStyle.includes('#1a2e1a') || bgStyle.includes('#0a1510')) {
-            fallbackColor = '#1a2e1a'; // Dark green (for "30 FCC")
-          }
-
-          // Apply solid color instead of gradient
-          htmlEl.style.background = 'none';
-          htmlEl.style.webkitBackgroundClip = 'unset';
-          htmlEl.style.backgroundClip = 'unset';
-          htmlEl.style.webkitTextFillColor = fallbackColor;
-          htmlEl.style.color = fallbackColor;
-          htmlEl.style.filter = 'none';
-        }
-      });
-
-      // Give browser time to apply style changes
-      await new Promise(resolve => setTimeout(resolve, 200));
-
-      // Generate the highest quality image possible for PDF
-      const MAX_HEIGHT = 15000;
-      const originalHeight = 1200;
-      const pixelRatio = Math.min(20, MAX_HEIGHT / originalHeight);
-
-      console.log(`Generating PDF with pixel ratio: ${pixelRatio}`);
+      console.log('Generating PDF with html2canvas (preserves gradients)...');
 
       let dataUrl = '';
+
       try {
-        dataUrl = await toPng(bannerRef.current!, {
-          cacheBust: true,
-          pixelRatio: pixelRatio,
+        // html2canvas properly supports -webkit-background-clip: text (gradient text)
+        const canvas = await html2canvas(bannerRef.current, {
+          scale: 8, // 480*8 = 3840px width (~4K), Height ~9600px. High res for print.
+          useCORS: true,
+          allowTaint: true,
           backgroundColor: '#0a0f0a',
           width: 480,
           height: 1200,
+          logging: false,
+          foreignObjectRendering: false, // Disable foreign object to avoid CORS
+          // Remove external stylesheets that cause CORS errors
+          onclone: (clonedDoc) => {
+            // Remove Google Fonts stylesheets that cause CORS SecurityError
+            const stylesheets = clonedDoc.querySelectorAll('link[href*="fonts.googleapis.com"]');
+            stylesheets.forEach(s => s.remove());
+            // Also remove any style elements from external sources
+            const styles = clonedDoc.querySelectorAll('style');
+            styles.forEach(style => {
+              try {
+                // Test if we can access cssRules - if not, it's external
+                if (style.sheet) {
+                  const rules = style.sheet.cssRules;
+                  void rules; // Just access to trigger error if CORS
+                }
+              } catch {
+                style.remove();
+              }
+            });
+          },
+          ignoreElements: (element) => {
+            const rect = element.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) {
+              const style = window.getComputedStyle(element);
+              if (style.backgroundImage && style.backgroundImage !== 'none') {
+                return true;
+              }
+            }
+            return false;
+          }
         });
-        console.log(`Generated image size: ${(dataUrl.length / 1024 / 1024).toFixed(2)}MB`);
-      } finally {
-        // ALWAYS restore original styles, even if capture fails
-        elementsToFix.forEach(({ el, styles }) => {
-          el.style.background = styles.background;
-          el.style.webkitBackgroundClip = styles.webkitBackgroundClip;
-          el.style.backgroundClip = styles.backgroundClip;
-          el.style.webkitTextFillColor = styles.webkitTextFillColor;
-          el.style.color = styles.color;
-          el.style.filter = styles.filter;
+        dataUrl = canvas.toDataURL('image/png', 1.0);
+        console.log(`html2canvas generated: ${(dataUrl.length / 1024 / 1024).toFixed(2)}MB`);
+      } catch (canvasError) {
+        console.warn('html2canvas failed, using toPng fallback:', canvasError);
+
+        // Fallback: toPng with gradient-to-solid workaround
+        const elementsToFix: Array<{
+          el: HTMLElement, styles: {
+            background: string;
+            webkitBackgroundClip: string;
+            backgroundClip: string;
+            webkitTextFillColor: string;
+            color: string;
+          }
+        }> = [];
+
+        bannerRef.current.querySelectorAll('*').forEach((el) => {
+          const htmlEl = el as HTMLElement;
+          const computedStyle = window.getComputedStyle(htmlEl);
+
+          if (computedStyle.webkitBackgroundClip === 'text' ||
+            computedStyle.backgroundClip === 'text' ||
+            htmlEl.style.webkitBackgroundClip === 'text' ||
+            htmlEl.style.backgroundClip === 'text') {
+
+            elementsToFix.push({
+              el: htmlEl,
+              styles: {
+                background: htmlEl.style.background,
+                webkitBackgroundClip: htmlEl.style.webkitBackgroundClip,
+                backgroundClip: htmlEl.style.backgroundClip,
+                webkitTextFillColor: htmlEl.style.webkitTextFillColor,
+                color: htmlEl.style.color,
+              }
+            });
+
+            let fallbackColor = '#FFD700';
+            const bgStyle = htmlEl.style.background || computedStyle.background;
+            if (bgStyle.includes('#1a2e1a') || bgStyle.includes('#0a1510')) {
+              fallbackColor = '#1a2e1a';
+            } else if (bgStyle.includes('#a3e635') || bgStyle.includes('#22c55e') || bgStyle.includes('#4ade80')) {
+              fallbackColor = '#a3e635';
+            } else if (bgStyle.includes('#ec4899')) {
+              fallbackColor = '#ec4899';
+            }
+
+            htmlEl.style.background = 'none';
+            htmlEl.style.webkitBackgroundClip = 'unset';
+            htmlEl.style.backgroundClip = 'unset';
+            htmlEl.style.webkitTextFillColor = fallbackColor;
+            htmlEl.style.color = fallbackColor;
+          }
         });
+
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        try {
+          dataUrl = await toPng(bannerRef.current!, {
+            cacheBust: true,
+            pixelRatio: 6,
+            backgroundColor: '#0a0f0a',
+            width: 480,
+            height: 1200,
+          });
+          console.log(`toPng fallback: ${(dataUrl.length / 1024 / 1024).toFixed(2)}MB`);
+        } finally {
+          elementsToFix.forEach(({ el, styles }) => {
+            el.style.background = styles.background;
+            el.style.webkitBackgroundClip = styles.webkitBackgroundClip;
+            el.style.backgroundClip = styles.backgroundClip;
+            el.style.webkitTextFillColor = styles.webkitTextFillColor;
+            el.style.color = styles.color;
+          });
+        }
       }
 
-      if (!dataUrl || dataUrl.length < 100000) {
+      if (!dataUrl || dataUrl.length < 50000) {
         throw new Error('Failed to generate valid image');
       }
+
+      console.log('Creating PDF document...');
 
       // Banner dimensions: 80cm x 200cm (width x height)
       const pdfWidthMM = 800;
       const pdfHeightMM = 2000;
 
-      // Create PDF with maximum quality settings
+      // Create PDF with compression enabled to reduce memory usage
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
         format: [pdfWidthMM, pdfHeightMM],
-        compress: false,
+        compress: false, // Disable compression for maximum quality (larger file size)
       });
 
-      // Add the image to fill the entire PDF page with maximum quality
+      // Add the image to fill the entire PDF page
+      // Using 'NONE' compression to keep max fidelity
       pdf.addImage(dataUrl, 'PNG', 0, 0, pdfWidthMM, pdfHeightMM, undefined, 'NONE');
+
+      console.log('PDF created successfully, initiating download...');
 
       // Generate filename with timestamp
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
@@ -259,6 +297,7 @@ const HackathonBanner = () => {
       setIsDownloading(false);
     }
   };
+
 
   // 80cm x 200cm (approx 31.5" x 78.75")
   // Using 480px base width for preview.
@@ -792,6 +831,10 @@ const HackathonBanner = () => {
             <path d="M11 11H14V15H18V11H21V21H18V17H14V21H11V11Z" fill="#a3e635" />
           </svg>
         </div>
+
+        {/* QUIET ZONE - Mid-section darkening to reduce glow fatigue */}
+        <div className="absolute left-0 right-0 h-40" style={{ top: '44%', background: 'linear-gradient(to bottom, transparent 0%, rgba(5,10,7,0.6) 30%, rgba(5,10,7,0.6) 70%, transparent 100%)', zIndex: 1, pointerEvents: 'none', mixBlendMode: 'multiply' }} />
+
         <div className="absolute" style={{ bottom: '5%', left: '15%', opacity: 0.1, zIndex: 2 }}>
           <img src={fishcakeLogo} alt="" style={{ width: 20, height: 20, filter: 'brightness(1.2)' }} />
         </div>
@@ -843,19 +886,22 @@ const HackathonBanner = () => {
               boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)'
             }}
           >
-            <div className="flex items-center gap-2 relative">
-              {/* Glow ring behind logo */}
-              <div className="absolute -inset-1 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,180,50,0.4) 0%, transparent 70%)', filter: 'blur(6px)' }} />
-              <img src={fishcakeLogo} alt="Fishcake" className="w-9 h-9 relative z-10" style={{ filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.8))' }} />
-              <span
-                className="font-black text-2xl tracking-tight relative z-10"
-                style={{
-                  background: 'linear-gradient(135deg, #FFD700 0%, #FFB432 50%, #f59e0b 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.6))'
-                }}
-              >Fishcake</span>
+            <div className="flex-1 flex items-center justify-end pr-2">
+              <div className="relative flex items-center gap-2">
+                {/* Glow ring behind logo */}
+                <div className="absolute -inset-1 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,215,0,0.35) 0%, transparent 70%)', filter: 'blur(8px)' }} />
+                <img src={fishcakeLogo} alt="Fishcake" className="w-9 h-9 relative z-10" style={{ filter: 'drop-shadow(0 0 12px rgba(255,180,50,0.4))' }} />
+                <SVGGradientText
+                  text="Fishcake"
+                  gradientId="header-fishcake-grad"
+                  colors={['#FFD700', '#FFC107', '#FFA500']}
+                  fontSize={24}
+                  fontWeight={900}
+                  direction="diagonal"
+                  textAnchor="start"
+                  className="relative z-10 w-[110px]"
+                />
+              </div>
             </div>
             <div className="flex items-center justify-center" style={{ width: '30px' }}>
               <span
@@ -869,19 +915,22 @@ const HackathonBanner = () => {
                 }}
               >×</span>
             </div>
-            <div className="flex items-center gap-2 relative">
-              {/* Glow ring behind logo */}
-              <div className="absolute -inset-1 rounded-full" style={{ background: 'radial-gradient(circle, rgba(163,230,53,0.4) 0%, transparent 70%)', filter: 'blur(6px)' }} />
-              <img src={aiweb3Logo} alt="AIWEB3" className="h-7 relative z-10" style={{ filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.8))' }} />
-              <span
-                className="font-black text-2xl tracking-tight relative z-10"
-                style={{
-                  background: 'linear-gradient(135deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.6))'
-                }}
-              >AI-Chain</span>
+            <div className="flex-1 flex items-center justify-start pl-2">
+              <div className="relative flex items-center gap-2">
+                {/* Glow ring behind logo */}
+                <div className="absolute -inset-1 rounded-full" style={{ background: 'radial-gradient(circle, rgba(74,222,128,0.3) 0%, transparent 70%)', filter: 'blur(8px)' }} />
+                <img src={aiweb3Logo} alt="AIWEB3" className="h-7 relative z-10" style={{ filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.4))' }} />
+                <SVGGradientText
+                  text="AI-Chain"
+                  gradientId="header-aichain-grad-final"
+                  colors={['#4ade80', '#22c55e', '#16a34a']}
+                  fontSize={24}
+                  fontWeight={900}
+                  direction="diagonal"
+                  textAnchor="start"
+                  className="relative z-10 w-[110px]"
+                />
+              </div>
             </div>
           </div>
 
@@ -896,30 +945,29 @@ const HackathonBanner = () => {
             }}
           >
 
-            <h1 className="text-2xl font-black mb-1 tracking-tight" style={{ fontFamily: "'Exo 2', sans-serif" }}>
-              <span
-                style={{
-                  background: 'linear-gradient(135deg, #FFD700 0%, #FFB432 50%, #f59e0b 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  color: 'transparent',
-                  filter: 'drop-shadow(0 0 20px rgba(255,180,50,0.6))',
-                  fontSize: '1.2em'
-                }}
-              >Fishcake</span>
+            <h1 className="text-center mb-1" style={{ fontFamily: "'Exo 2', sans-serif" }}>
+              <SVGGradientText
+                text="Fishcake"
+                gradientId="fishcake-title-grad"
+                colors={['#FFD700', '#FFB432', '#f59e0b']}
+                fontSize={26}
+                fontWeight={800}
+                direction="diagonal"
+                textShadow="0 2px 8px rgba(0,0,0,0.45)"
+              />
             </h1>
 
-            <p className="text-lg font-bold">
-              <span style={{
-                background: 'linear-gradient(90deg, #a3e635 0%, #4ade80 50%, #22c55e 100%)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                color: 'transparent',
-                filter: 'drop-shadow(0 0 12px rgba(163,230,53,0.5))'
-              }}>Make Token Values Real!</span>
-            </p>
+            <div className="text-center">
+              <SVGGradientText
+                text="Make Token Values Real!"
+                gradientId="tagline-grad"
+                colors={['#4ade80', '#22c55e', '#15803d']}
+                fontSize={18}
+                fontWeight={700}
+                direction="horizontal"
+                textShadow="0 2px 8px rgba(0,0,0,0.45), 0 0 16px rgba(34,197,94,0.25)"
+              />
+            </div>
           </div>
 
           <div
@@ -930,22 +978,33 @@ const HackathonBanner = () => {
             }}
           >
             <h2
-              className="text-5xl font-black leading-[0.9] uppercase tracking-tighter"
+              className="text-center"
               style={{
                 fontFamily: "'Exo 2', 'Orbitron', sans-serif",
-                textShadow: '0 4px 20px rgba(0,0,0,0.8)'
               }}
             >
-              <span
-                style={{
-                  background: 'linear-gradient(135deg, #FFD700 0%, #a3e635 45%, #22c55e 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  color: 'transparent',
-                  filter: 'drop-shadow(0 0 30px rgba(163,230,53,0.5))'
-                }}
-              >Shengzhen<br />Hackathon 2025</span>
+              <SVGGradientText
+                text="SHENGZHEN"
+                gradientId="main-title-grad-1"
+                colors={['#E6FF8A', '#4ADE80', '#166534']}
+                stops={['0%', '45%', '100%']}
+                fontSize={48}
+                fontWeight={900}
+                letterSpacing={-2}
+                direction="vertical"
+                textShadow="0 2px 8px rgba(0,0,0,0.45), 0 0 12px rgba(34,197,94,0.35)"
+              />
+              <SVGGradientText
+                text="HACKATHON 2025"
+                gradientId="main-title-grad-2"
+                colors={['#E6FF8A', '#4ADE80', '#166534']}
+                stops={['0%', '45%', '100%']}
+                fontSize={48}
+                fontWeight={900}
+                letterSpacing={-2}
+                direction="vertical"
+                textShadow="0 2px 8px rgba(0,0,0,0.45), 0 0 12px rgba(34,197,94,0.35)"
+              />
             </h2>
             <div
               className="mt-2 py-2 px-5 rounded-full inline-block backdrop-blur-sm"
@@ -971,8 +1030,8 @@ const HackathonBanner = () => {
             className="rounded-3xl pt-6 pb-6 px-6 flex items-center justify-between mb-4 relative overflow-hidden"
             style={{
               background: 'linear-gradient(125deg, #FFC837 0%, #FF8008 40%, #a3e635 100%)',
-              boxShadow: '0 30px 60px -15px rgba(255,180,50,0.6), 0 0 30px rgba(163,230,53,0.4), inset 0 0 0 2px rgba(255,255,255,0.5), 0 15px 40px rgba(0,0,0,0.4)',
-              border: '2px solid #fff',
+              boxShadow: '0 30px 60px -15px rgba(255,180,50,0.5), inset 0 0 0 2px rgba(255,255,255,0.5), 0 15px 40px rgba(0,0,0,0.4)',
+              border: '1.5px solid rgba(255,255,255,0.8)',
               borderRadius: '24px',
               minHeight: '130px',
               transform: 'scale(1.02)'
@@ -1006,12 +1065,15 @@ const HackathonBanner = () => {
 
               {/* Get 30 FCC - Massive Impact */}
               <div className="flex flex-col items-start mb-2 mt-2">
-                <p className="font-black text-4xl tracking-tighter leading-[0.9] pb-1" style={{
-                  background: 'linear-gradient(180deg, #1a2e1a 0%, #0a1510 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  filter: 'drop-shadow(0 2px 0 rgba(255,255,255,0.2))'
-                }}>30 FCC</p>
+                <SVGGradientText
+                  text="30 FCC"
+                  gradientId="fcc-bonus-grad"
+                  colors={['#1a2e1a', '#0a1510']}
+                  fontSize={38}
+                  fontWeight={900}
+                  direction="vertical"
+                  textAnchor="start"
+                />
               </div>
 
               {/* Limited badge with pill design */}
@@ -1063,7 +1125,7 @@ const HackathonBanner = () => {
             className="mb-3 p-4 rounded-2xl backdrop-blur-sm"
             style={{
               background: 'rgba(10,21,16,0.85)',
-              border: '1px solid rgba(163,230,53,0.25)',
+              border: '1px solid rgba(163,230,53,0.15)',
               boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
             }}
           >
@@ -1072,7 +1134,7 @@ const HackathonBanner = () => {
                 className="w-14 h-14 rounded-2xl flex items-center justify-center relative overflow-hidden"
                 style={{
                   background: 'linear-gradient(145deg, #84cc16 0%, #22c55e 50%, #059669 100%)',
-                  boxShadow: '0 0 30px rgba(163,230,53,0.6), 0 4px 15px rgba(34,197,94,0.4), inset 0 1px 2px rgba(255,255,255,0.3)'
+                  boxShadow: '0 0 30px rgba(163,230,53,0.4), 0 4px 15px rgba(34,197,94,0.25), inset 0 1px 2px rgba(255,255,255,0.3)'
                 }}
               >
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 50%, rgba(0,0,0,0.1) 100%)' }} />
@@ -1096,12 +1158,42 @@ const HackathonBanner = () => {
               </div>
             </div>
             <ul className="space-y-1.5 mb-4 text-sm text-white/85">
-              {['Build multi-chain EventFi infrastructure', 'One-click wallet onboarding (EVM compatible)', 'USDT / USDC based on-chain events', 'Cross-chain ready architecture for FCC'].map((t, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />
-                  {t}
-                </li>
-              ))}
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+                <span>Build multi-chain EventFi infrastructure</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                <span>One-click wallet onboarding (EVM compatible)</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+                  <path d="M12 18V6"></path>
+                </svg>
+                <span>USDT / USDC based on-chain events</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <path d="M4 19a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                  <path d="M16 19a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                  <path d="M12 15v-3"></path>
+                  <path d="M12 9V5"></path>
+                  <path d="M4 12h16"></path>
+                  <path d="M20 7h-6.2c-.6 0-1.2.4-1.5.9l-3.6 8.2c-.3.5-.9.9-1.5.9H4"></path>
+                </svg>
+                <span>Cross-chain ready architecture for FCC</span>
+              </li>
             </ul>
             <div className="mb-4 text-xs text-white/90">
               {/* Row 1: Ethereum, BSC, OP, Base */}
@@ -1175,8 +1267,8 @@ const HackathonBanner = () => {
             className="mb-3 p-4 rounded-2xl backdrop-blur-sm"
             style={{
               background: 'rgba(26,13,24,0.85)',
-              border: '1px solid rgba(236,72,153,0.25)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)'
+              border: '1px solid rgba(236,72,153,0.15)',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 0 0 1px rgba(236,72,153,0.1), 0 0 25px rgba(236,72,153,0.08)'
             }}
           >
             <div className="flex items-center gap-3 mb-3">
@@ -1184,7 +1276,7 @@ const HackathonBanner = () => {
                 className="w-14 h-14 rounded-2xl flex items-center justify-center relative overflow-hidden"
                 style={{
                   background: 'linear-gradient(145deg, #f472b6 0%, #ec4899 50%, #be185d 100%)',
-                  boxShadow: '0 0 30px rgba(236,72,153,0.6), 0 4px 15px rgba(219,39,119,0.4), inset 0 1px 2px rgba(255,255,255,0.3)'
+                  boxShadow: '0 0 30px rgba(236,72,153,0.5), 0 4px 15px rgba(219,39,119,0.3), inset 0 1px 2px rgba(255,255,255,0.3)'
                 }}
               >
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 50%, rgba(0,0,0,0.15) 100%)' }} />
@@ -1208,10 +1300,39 @@ const HackathonBanner = () => {
               </div>
             </div>
             <ul className="space-y-1.5 mb-4 text-sm text-white/85">
-              <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Design the face of Web3 EventFi</li>
-              <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Improve fishcake.org & fishcake.io</li>
-              <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Mobile + desktop responsive UX</li>
-              <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full mt-2" style={{ background: '#FFB432' }} />Token / NFT / Event interaction flows</li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                <span>Design the face of Web3 EventFi</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span>Improve fishcake.org & fishcake.io</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+                <span>Mobile + desktop responsive UX</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                  <path d="M16 3h5v5"></path>
+                  <path d="M4 20L21 3"></path>
+                  <path d="M21 16v5h-5"></path>
+                  <path d="M15 15l5 5"></path>
+                  <path d="M4 4l5 5"></path>
+                </svg>
+                <span>Token / NFT / Event interaction flows</span>
+              </li>
             </ul>
             <div className="flex items-center gap-3 text-base" style={{ background: 'linear-gradient(90deg, rgba(236,72,153,0.12), transparent)', padding: '12px 16px', borderRadius: '12px', marginTop: '6px', border: '1px solid rgba(236,72,153,0.15)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -1233,9 +1354,9 @@ const HackathonBanner = () => {
               height: '120px',
               background: `
               linear-gradient(180deg, transparent 0%, rgba(10,21,16,0.3) 50%, rgba(10,21,16,0.6) 100%),
-              radial-gradient(ellipse 120% 80% at 50% 100%, rgba(163,230,53,0.1) 0%, transparent 50%),
-              radial-gradient(ellipse 80% 50% at 20% 100%, rgba(255,180,50,0.06) 0%, transparent 40%),
-              radial-gradient(ellipse 80% 50% at 80% 100%, rgba(236,72,153,0.06) 0%, transparent 40%)
+              radial-gradient(ellipse 120% 80% at 50% 100%, rgba(163,230,53,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse 80% 50% at 20% 100%, rgba(255,180,50,0.05) 0%, transparent 40%),
+              radial-gradient(ellipse 80% 50% at 80% 100%, rgba(236,72,153,0.05) 0%, transparent 40%)
             `,
               zIndex: 2,
               pointerEvents: 'none'
@@ -1338,7 +1459,7 @@ const HackathonBanner = () => {
           <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2" style={{ width: '180px', height: '2px', background: 'linear-gradient(90deg, transparent, rgba(163,230,53,0.3), rgba(255,180,50,0.25), rgba(236,72,153,0.3), transparent)', borderRadius: '2px', zIndex: 3 }} />
           <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2" style={{ width: '100px', height: '1px', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent)', zIndex: 3 }} />        </div>
       </div>
-    </div>
+    </div >
   );
 };
 
